@@ -1,6 +1,167 @@
 {
-  "gerado_em": "2026-11-24T17:13:37.467Z",
+  "gerado_em": "2026-12-01T17:15:06.904Z",
   "insights": [
+    {
+      "semana": "2026-11-23",
+      "label": "23/11 – 29/11/2026",
+      "gerado_em": "2026-12-01T17:15:06.903Z",
+      "items": [
+        {
+          "id": "INS-2026-179",
+          "canal": "site",
+          "tag": "Site: CR de 7,04% depende da Black Friday; sem 27/11 o CR é 6,64%",
+          "classificacao": "Tendência",
+          "prioridade": "Alta",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O CR do site foi 7,04%, classificado como estável contra o baseline de 7,08% (-0,04pp, 0,06σ), mas a classificação esconde de onde veio o número. Um único dia, a Black Friday de 27/11, fechou com 9,00% de CR e 7.749 compras, e os outros seis dias somam 6,64%, 0,44pp abaixo do baseline (0,7σ). A série das últimas oito semanas já vinha em queda, de 8,43% na semana de 05/10 para 6,48% em 16/11, e a semana da Black Friday interrompeu a queda sem revertê-la. Leitura de produto: o patamar de um dia normal continua erodindo, e o pico da campanha mascarou isso na média semanal.\n\nEvidência: CR diário de 23/11 a 29/11: 6,37%, 6,83%, 6,65%, 6,93%, 9,00%, 6,83% e 6,23%. Sessões 502.270 (-2,8% sobre a semana anterior) e compras 35.382 (+5,7%); CR semanal 7,04% contra 6,48% na semana anterior (+0,56pp) e 7,54% na mesma semana de 2025 (-0,50pp, período que também inclui a Black Friday). Sem o dia 27/11: 416.194 sessões, 27.633 compras e 6,64%; mobile 5,75% (baseline 6,26%) e desktop 10,12% (baseline 10,40%). Com 6,64% aplicado às 502 mil sessões a semana teria 33,4 mil compras, 2,0 mil a menos do que as 35,4 mil realizadas. Entregas do Senna no período: tag de Black Friday nos cards de busca com assento a 50% (SEN-1381) e correção do preço de 50% sem tag que mudava ao escolher o assento (SEN-1904), ambas concluídas em 27/11.\n\nClassificação: Tendência\n\nPlano de ação: Passar a reportar o CR semanal com e sem o dia de pico e tratar 6,64% como o patamar real do site. Fixar um piso de revisão de 6,5% de CR em dias comuns de dezembro e acionar Revenue e Marketing se dois dias seguidos ficarem abaixo. Ler a queda de oito semanas junto com a spike SEN-1378, cujo resultado aponta mais sessões com vendas estáveis: as compras por semana subiram de 28,1 mil (09/11) para 35,4 mil (23/11) com sessões de 392 mil para 502 mil, ou seja, a perda é de eficiência do tráfego incremental. Definir com Marketing qual CR é aceitável para o tráfego pago adicional.\n\nImpacto: KR de receita (KR3) e de conversão do site. Cada ponto de CR sobre 502 mil sessões vale cerca de 5,0 mil compras na semana, e os 0,44pp perdidos em dias comuns equivalem a cerca de 2,2 mil compras. O risco é planejar dezembro com a média inflada pela Black Friday: se o patamar de dia comum é 6,6% e não 7,1%, a projeção de compras fica cerca de 6% acima do realizável.\n\nPrioridade: Alta (a classificação estável encobre uma erosão de patamar e a base de comparação de dezembro está contaminada pelo pico)\n\nAcompanhamento: CR diário de dias comuns de 30/11 a 13/12, separado em mobile e desktop, e CR semanal com e sem dia de pico. Gatilho: CR de dia comum abaixo de 6,3% por dois dias seguidos, ou rejeição acima de 22% (hoje 20,9%). A semana de 30/11 é o primeiro retrato pós-campanha e deve ser lida contra o patamar de 6,64%, não contra os 7,08% do baseline.",
+          "diagnostico": "O CR do site foi 7,04%, classificado como estável contra o baseline de 7,08% (-0,04pp, 0,06σ), mas a classificação esconde de onde veio o número. Um único dia, a Black Friday de 27/11, fechou com 9,00% de CR e 7.749 compras, e os outros seis dias somam 6,64%, 0,44pp abaixo do baseline (0,7σ). A série das últimas oito semanas já vinha em queda, de 8,43% na semana de 05/10 para 6,48% em 16/11, e a semana da Black Friday interrompeu a queda sem revertê-la. Leitura de produto: o patamar de um dia normal continua erodindo, e o pico da campanha mascarou isso na média semanal.",
+          "evidencia": "CR diário de 23/11 a 29/11: 6,37%, 6,83%, 6,65%, 6,93%, 9,00%, 6,83% e 6,23%. Sessões 502.270 (-2,8% sobre a semana anterior) e compras 35.382 (+5,7%); CR semanal 7,04% contra 6,48% na semana anterior (+0,56pp) e 7,54% na mesma semana de 2025 (-0,50pp, período que também inclui a Black Friday). Sem o dia 27/11: 416.194 sessões, 27.633 compras e 6,64%; mobile 5,75% (baseline 6,26%) e desktop 10,12% (baseline 10,40%). Com 6,64% aplicado às 502 mil sessões a semana teria 33,4 mil compras, 2,0 mil a menos do que as 35,4 mil realizadas. Entregas do Senna no período: tag de Black Friday nos cards de busca com assento a 50% (SEN-1381) e correção do preço de 50% sem tag que mudava ao escolher o assento (SEN-1904), ambas concluídas em 27/11.",
+          "plano_acao": "Passar a reportar o CR semanal com e sem o dia de pico e tratar 6,64% como o patamar real do site. Fixar um piso de revisão de 6,5% de CR em dias comuns de dezembro e acionar Revenue e Marketing se dois dias seguidos ficarem abaixo. Ler a queda de oito semanas junto com a spike SEN-1378, cujo resultado aponta mais sessões com vendas estáveis: as compras por semana subiram de 28,1 mil (09/11) para 35,4 mil (23/11) com sessões de 392 mil para 502 mil, ou seja, a perda é de eficiência do tráfego incremental. Definir com Marketing qual CR é aceitável para o tráfego pago adicional.",
+          "impacto": "KR de receita (KR3) e de conversão do site. Cada ponto de CR sobre 502 mil sessões vale cerca de 5,0 mil compras na semana, e os 0,44pp perdidos em dias comuns equivalem a cerca de 2,2 mil compras. O risco é planejar dezembro com a média inflada pela Black Friday: se o patamar de dia comum é 6,6% e não 7,1%, a projeção de compras fica cerca de 6% acima do realizável.",
+          "acompanhamento": "CR diário de dias comuns de 30/11 a 13/12, separado em mobile e desktop, e CR semanal com e sem dia de pico. Gatilho: CR de dia comum abaixo de 6,3% por dois dias seguidos, ou rejeição acima de 22% (hoje 20,9%). A semana de 30/11 é o primeiro retrato pós-campanha e deve ser lida contra o patamar de 6,64%, não contra os 7,08% do baseline.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-180",
+          "canal": "site",
+          "tag": "Site: direto cresce 19% em sessões e converte 12,55%; demanda só veio em 27/11",
+          "classificacao": "Explicação",
+          "prioridade": "Média",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: A hipótese levantada na semana passada era de demanda adiada para a Black Friday, com o CR do direto voltando acima de 14% na abertura da campanha. Ela se confirmou só em parte: o direto fez 15,7% em 27/11, mas voltou para 13,4% e 12,7% no fim de semana, e a semana fechou em 12,55%, contra 14,65% na anterior (-2,10pp) e 15,93% no baseline (-3,38pp). O que mudou foi o volume, não a intenção: as sessões diretas subiram 18,9% antes da campanha, com 11,0 mil na terça e 12,1 mil na quarta, e converteram a 11,7% e 10,3%. É tráfego de pesquisa de preço de quem esperava a campanha, não demanda pronta para comprar.\n\nEvidência: Direto: sessões 56.142 para 66.773 (+18,9%), compras 8.225 para 8.381 (+1,9%), share de 11,1% (baseline) para 13,3%. CR diário do direto de 23/11 a 29/11: 12,8%, 11,7%, 10,3%, 12,4%, 15,7%, 13,4% e 12,7%. Pago manteve 6,6% a 6,8% de segunda a quinta e subiu a 10,0% em 27/11 com 44,1 mil sessões; no semanal o pago ficou em 7,23% (+0,16pp sobre o baseline) com 18.481 compras, +7,1% sobre a semana anterior. Na semana anterior o CR do direto já tinha caído de 17,7% (16/11) para 10,5% (22/11).\n\nClassificação: Explicação\n\nPlano de ação: Abrir o direto por página de entrada e por origem do clique (link de WhatsApp, e-mail, push, LP de Black Friday) para separar cliente recorrente de tráfego sem UTM. Verificar se a LP de Black Friday, que só recebeu o redirecionamento para a home em 30/11 (SEN-1382), vinha entrando como direto por falta de UTM. Se for tráfego de campanha sem UTM, corrigir a marcação antes do próximo pico; se for recorrente, acionar o CRM com uma oferta de recuperação para quem entrou e não comprou entre 24/11 e 26/11.\n\nImpacto: Mensuração de canal e CR do direto, que é o canal de maior CR do site. Sobre as 66,8 mil sessões diretas, cada ponto de CR vale cerca de 670 compras, e os 2,10pp perdidos contra a semana anterior equivalem a cerca de 1,4 mil compras. Se parte do volume for tráfego de campanha sem UTM, o CR do pago está superestimado e o do direto subestimado.\n\nPrioridade: Média (hipótese da semana passada confirmada só em parte, efeito relevante mas sem urgência operacional)\n\nAcompanhamento: CR e sessões do direto diários de 30/11 a 06/12. Gatilho para tratar como problema de marcação: direto acima de 12 mil sessões por dia sem CR acima de 12%. Fechar a leitura na weekly de 01/12 com o corte por página de entrada.",
+          "diagnostico": "A hipótese levantada na semana passada era de demanda adiada para a Black Friday, com o CR do direto voltando acima de 14% na abertura da campanha. Ela se confirmou só em parte: o direto fez 15,7% em 27/11, mas voltou para 13,4% e 12,7% no fim de semana, e a semana fechou em 12,55%, contra 14,65% na anterior (-2,10pp) e 15,93% no baseline (-3,38pp). O que mudou foi o volume, não a intenção: as sessões diretas subiram 18,9% antes da campanha, com 11,0 mil na terça e 12,1 mil na quarta, e converteram a 11,7% e 10,3%. É tráfego de pesquisa de preço de quem esperava a campanha, não demanda pronta para comprar.",
+          "evidencia": "Direto: sessões 56.142 para 66.773 (+18,9%), compras 8.225 para 8.381 (+1,9%), share de 11,1% (baseline) para 13,3%. CR diário do direto de 23/11 a 29/11: 12,8%, 11,7%, 10,3%, 12,4%, 15,7%, 13,4% e 12,7%. Pago manteve 6,6% a 6,8% de segunda a quinta e subiu a 10,0% em 27/11 com 44,1 mil sessões; no semanal o pago ficou em 7,23% (+0,16pp sobre o baseline) com 18.481 compras, +7,1% sobre a semana anterior. Na semana anterior o CR do direto já tinha caído de 17,7% (16/11) para 10,5% (22/11).",
+          "plano_acao": "Abrir o direto por página de entrada e por origem do clique (link de WhatsApp, e-mail, push, LP de Black Friday) para separar cliente recorrente de tráfego sem UTM. Verificar se a LP de Black Friday, que só recebeu o redirecionamento para a home em 30/11 (SEN-1382), vinha entrando como direto por falta de UTM. Se for tráfego de campanha sem UTM, corrigir a marcação antes do próximo pico; se for recorrente, acionar o CRM com uma oferta de recuperação para quem entrou e não comprou entre 24/11 e 26/11.",
+          "impacto": "Mensuração de canal e CR do direto, que é o canal de maior CR do site. Sobre as 66,8 mil sessões diretas, cada ponto de CR vale cerca de 670 compras, e os 2,10pp perdidos contra a semana anterior equivalem a cerca de 1,4 mil compras. Se parte do volume for tráfego de campanha sem UTM, o CR do pago está superestimado e o do direto subestimado.",
+          "acompanhamento": "CR e sessões do direto diários de 30/11 a 06/12. Gatilho para tratar como problema de marcação: direto acima de 12 mil sessões por dia sem CR acima de 12%. Fechar a leitura na weekly de 01/12 com o corte por página de entrada.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-181",
+          "canal": "site",
+          "tag": "Site: queda de 13,2pp em checkout para compra é artefato de medição de 05/11",
+          "classificacao": "Diagnóstico comprovado",
+          "prioridade": "Média",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O funil do site mostra checkout para compra em 62,5% contra 75,7% no baseline (-13,2pp) e carrinho para checkout em 60,9% contra 57,1%, e isso não é perda real de venda. A razão compras sobre begin_checkout caiu semana a semana de 84,8% (26/10) para 68,5%, 55,7%, 54,8% e 53,2%, o mesmo desenho de degrau de 05/11, quando o link de pagamento passou a emitir begin_checkout. A spike SEN-1378, concluída em 30/11, confirma a causa no código: o deploy #815 de 05/11 mudou o comportamento do begin_checkout, e o evento de purchase passou a depender da mesma aba e do begin_checkout. O baseline de 26/10 a 22/11 mistura os dois regimes e produz o delta.\n\nEvidência: Compras sobre begin_checkout por semana, de 26/10 a 23/11: 84,8%, 68,5%, 55,7%, 54,8% e 53,2%. Begin_checkout por sessão de 8,73% para 13,25% no mesmo período, com as compras por sessão estáveis. Eventos de purchase do GA seguem 17,4% acima das compras (razão 1,174, contra 1,171 a 1,182 nas semanas anteriores). Na spike SEN-1378: o link de pagamento emite begin_checkout sem login_checkout desde 05/11, o purchase se perde em outra aba ou WebView, e o deploy de 11/11 elevou os erros do BFF em 47% e gerou UnrecognizedActionError em /checkout/comprador. As issues de correção estavam apenas propostas, não criadas, no registro da spike.\n\nClassificação: Diagnóstico comprovado\n\nPlano de ação: Criar no projeto Estabilização de conversão geral as issues de correção propostas na spike: remover a dependência de sessionStorage na trava do purchase, mitigar Server Action obsoleta no deploy do checkout, anotar no GA a quebra de série de 05/11 e investigar o bloqueio por ASN no Cloudflare em /api/seats e /api/search. Enquanto isso, calcular o funil do site só com a janela posterior a 05/11 e usar compras sobre begin_checkout como medida de continuidade, sempre com a ressalva do purchase 17% inflado. Pedir ao Senna a prova do volume de blocks do Cloudflare em 22/10 a 25/10 e 19/11 a 22/11, que é o que falta para fechar os degraus de assento.\n\nImpacto: Qualidade de decisão do funil e KR de conversão. Um purchase perdido em outra aba ou WebView subnotifica compras reais no GA, e o purchase 17% acima das compras impede calcular checkout para compra de forma confiável. Enquanto a mensuração não for corrigida, qualquer teste A/B com purchase como métrica de sucesso corre risco de falso resultado.\n\nPrioridade: Média (não é perda de venda, mas bloqueia a leitura do funil e dos experimentos)\n\nAcompanhamento: Abertura das issues de correção no projeto Estabilização de conversão geral e razão purchase sobre compras (meta: 1,00). Gatilho: razão acima de 1,10 após as correções indica nova duplicidade. A janela do baseline do funil só fica limpa a partir de 03/12, quando 4 semanas completas passam a ser posteriores a 05/11.",
+          "diagnostico": "O funil do site mostra checkout para compra em 62,5% contra 75,7% no baseline (-13,2pp) e carrinho para checkout em 60,9% contra 57,1%, e isso não é perda real de venda. A razão compras sobre begin_checkout caiu semana a semana de 84,8% (26/10) para 68,5%, 55,7%, 54,8% e 53,2%, o mesmo desenho de degrau de 05/11, quando o link de pagamento passou a emitir begin_checkout. A spike SEN-1378, concluída em 30/11, confirma a causa no código: o deploy #815 de 05/11 mudou o comportamento do begin_checkout, e o evento de purchase passou a depender da mesma aba e do begin_checkout. O baseline de 26/10 a 22/11 mistura os dois regimes e produz o delta.",
+          "evidencia": "Compras sobre begin_checkout por semana, de 26/10 a 23/11: 84,8%, 68,5%, 55,7%, 54,8% e 53,2%. Begin_checkout por sessão de 8,73% para 13,25% no mesmo período, com as compras por sessão estáveis. Eventos de purchase do GA seguem 17,4% acima das compras (razão 1,174, contra 1,171 a 1,182 nas semanas anteriores). Na spike SEN-1378: o link de pagamento emite begin_checkout sem login_checkout desde 05/11, o purchase se perde em outra aba ou WebView, e o deploy de 11/11 elevou os erros do BFF em 47% e gerou UnrecognizedActionError em /checkout/comprador. As issues de correção estavam apenas propostas, não criadas, no registro da spike.",
+          "plano_acao": "Criar no projeto Estabilização de conversão geral as issues de correção propostas na spike: remover a dependência de sessionStorage na trava do purchase, mitigar Server Action obsoleta no deploy do checkout, anotar no GA a quebra de série de 05/11 e investigar o bloqueio por ASN no Cloudflare em /api/seats e /api/search. Enquanto isso, calcular o funil do site só com a janela posterior a 05/11 e usar compras sobre begin_checkout como medida de continuidade, sempre com a ressalva do purchase 17% inflado. Pedir ao Senna a prova do volume de blocks do Cloudflare em 22/10 a 25/10 e 19/11 a 22/11, que é o que falta para fechar os degraus de assento.",
+          "impacto": "Qualidade de decisão do funil e KR de conversão. Um purchase perdido em outra aba ou WebView subnotifica compras reais no GA, e o purchase 17% acima das compras impede calcular checkout para compra de forma confiável. Enquanto a mensuração não for corrigida, qualquer teste A/B com purchase como métrica de sucesso corre risco de falso resultado.",
+          "acompanhamento": "Abertura das issues de correção no projeto Estabilização de conversão geral e razão purchase sobre compras (meta: 1,00). Gatilho: razão acima de 1,10 após as correções indica nova duplicidade. A janela do baseline do funil só fica limpa a partir de 03/12, quando 4 semanas completas passam a ser posteriores a 05/11.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-182",
+          "canal": "app",
+          "tag": "[App] NPS cai 10,7 pts para 60,8 e a Black Friday fecha o dia em 39,3",
+          "classificacao": "Resultado fora da curva",
+          "prioridade": "Alta",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O NPS do app caiu de 71,5 para 60,8 (-10,7 pontos) com 995 respostas, e a nota média de 9,03 para 8,64. O app ficou a 0,8 ponto da meta de 60. O pior dia foi 27/11, a Black Friday, com 39,3 (32 detratores em 122 respostas, 26%), mas a queda não é só da campanha: os outros seis dias fecham em 63,8 contra 71,5 da semana anterior, e o Android já estava em 41 em 25/11. O Android (56,8, -12,8 pontos) piora mais do que o iOS (65,8, -8,1).\n\nEvidência: NPS do app de 23/11 a 29/11: 72,7, 69,1, 57,3, 66,4, 39,3, 53,7 e 58,9. Detratores 138 de 995 (13,9%) contra 111 de 1.295 (8,6%) na semana anterior; promotores 743 (74,7%). Android 56,8 (551 respostas, nota 8,51) e iOS 65,8 (444 respostas, nota 8,81). O volume de respostas caiu 23% com sessões estáveis (219,9 mil contra 221,0 mil), o que pode indicar mudança em quem responde. O feed de comentários do NPS não traz comentários do app (zero nesta semana), então a causa não pode ser lida na voz do cliente. O NPS do site no mesmo período ficou em 80,4.\n\nClassificação: Resultado fora da curva\n\nPlano de ação: Cortar o NPS do app por versão, plataforma e dia de 24/11 a 29/11 para ver se a queda segue uma versão ou uma entrega, e trazer os comentários textuais do app para o dashboard, hoje invisíveis. Verificar com o Senna se o app consumiu do BFF o mesmo preço promocional de 50% que causou a inconsistência de preço corrigida no site em 27/11 (SEN-1904), já que a queda se concentra na Black Friday. Se preço ou disponibilidade da promoção explicam, aplicar a mesma correção e o aviso de disponibilidade limitada (SEN-1905, em backlog).\n\nImpacto: KR de NPS (meta 60) e receita do app, que responde por 24,9% das compras. Com 0,8 ponto de folga sobre a meta, mais uma semana de queda tira o app da meta. O gap para o site, que era de 8,5 pontos, passou a 19,6.\n\nPrioridade: Alta (queda de 10,7 pontos com volume acima de 30 respostas, a 0,8 ponto da meta e concentrada em um dia de pico)\n\nAcompanhamento: NPS do app diário e por plataforma de 30/11 a 13/12. Gatilho: NPS do app abaixo de 60 em dois dias seguidos ou Android abaixo de 55 na semana. Sinal de efeito de campanha: NPS volta acima de 68 na semana de 30/11.",
+          "diagnostico": "O NPS do app caiu de 71,5 para 60,8 (-10,7 pontos) com 995 respostas, e a nota média de 9,03 para 8,64. O app ficou a 0,8 ponto da meta de 60. O pior dia foi 27/11, a Black Friday, com 39,3 (32 detratores em 122 respostas, 26%), mas a queda não é só da campanha: os outros seis dias fecham em 63,8 contra 71,5 da semana anterior, e o Android já estava em 41 em 25/11. O Android (56,8, -12,8 pontos) piora mais do que o iOS (65,8, -8,1).",
+          "evidencia": "NPS do app de 23/11 a 29/11: 72,7, 69,1, 57,3, 66,4, 39,3, 53,7 e 58,9. Detratores 138 de 995 (13,9%) contra 111 de 1.295 (8,6%) na semana anterior; promotores 743 (74,7%). Android 56,8 (551 respostas, nota 8,51) e iOS 65,8 (444 respostas, nota 8,81). O volume de respostas caiu 23% com sessões estáveis (219,9 mil contra 221,0 mil), o que pode indicar mudança em quem responde. O feed de comentários do NPS não traz comentários do app (zero nesta semana), então a causa não pode ser lida na voz do cliente. O NPS do site no mesmo período ficou em 80,4.",
+          "plano_acao": "Cortar o NPS do app por versão, plataforma e dia de 24/11 a 29/11 para ver se a queda segue uma versão ou uma entrega, e trazer os comentários textuais do app para o dashboard, hoje invisíveis. Verificar com o Senna se o app consumiu do BFF o mesmo preço promocional de 50% que causou a inconsistência de preço corrigida no site em 27/11 (SEN-1904), já que a queda se concentra na Black Friday. Se preço ou disponibilidade da promoção explicam, aplicar a mesma correção e o aviso de disponibilidade limitada (SEN-1905, em backlog).",
+          "impacto": "KR de NPS (meta 60) e receita do app, que responde por 24,9% das compras. Com 0,8 ponto de folga sobre a meta, mais uma semana de queda tira o app da meta. O gap para o site, que era de 8,5 pontos, passou a 19,6.",
+          "acompanhamento": "NPS do app diário e por plataforma de 30/11 a 13/12. Gatilho: NPS do app abaixo de 60 em dois dias seguidos ou Android abaixo de 55 na semana. Sinal de efeito de campanha: NPS volta acima de 68 na semana de 30/11.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-183",
+          "canal": "app",
+          "tag": "[App] Black Friday: begin_checkout +70% no dia sem compras a mais",
+          "classificacao": "Hipótese",
+          "prioridade": "Alta",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O app recebeu a demanda da Black Friday no checkout e não a converteu. Em 27/11 o begin_checkout foi 7.851, 70% acima da média dos outros seis dias (4.615), enquanto as compras foram 1.635, abaixo da média de 1.678, e o CR do dia foi 4,45% contra 5,50% nos demais. O resultado semanal é checkout para compra de 32,9% contra 42,5% no baseline (-9,6pp) e begin_checkout por sessão 25% maior do que na semana anterior. O funil do app ainda não é confiável (purchase igual às compras, sem select_item), mas a divergência entre checkout e compra no dia do pico é grande demais para ser só ruído. Hipótese: preço ou disponibilidade da promoção de 50% mudando entre o assento e o pagamento, com mais tentativas e mais abandono.\n\nEvidência: App em 27/11: 36.712 sessões, begin_checkout 7.851, compras 1.635, CR 4,45% (Android 3,78% e iOS 6,24%). Demais seis dias: CR 5,50%, begin_checkout 27.690 e compras 10.070. Semana: sessões 219.913 (-0,5%), compras 11.705 (+1,9%), begin_checkout 35.541 (+24,5%), add_to_cart por sessão de 62,6% para 71,8% e duração média de sessão de 1.153 s para 1.471 s (+27,6%). Rejeição do app 24,5%, 3,6pp acima do site. NPS do dia 39,3. Nas entregas do Senna da semana, SEN-1904 corrigiu no site o preço de 50% sem tag que mudava ao escolher o assento, e não há issue do app registrada no período.\n\nClassificação: Hipótese\n\nPlano de ação: Confirmar com o Senna e o time do app se o preço de 50% e a disponibilidade vinham do mesmo BFF e se houve mudança de preço no mapa de assentos ou no pagamento do app em 27/11. Cruzar o begin_checkout de 27/11 por plataforma e versão com erros de pagamento e de reserva (prebooking) do BFF e com cancelamentos de reserva. Se confirmado, priorizar antes do próximo pico o aviso de disponibilidade limitada (SEN-1905) e a exibição do preço final antes do checkout, e fechar a mensuração do funil do app para dar leitura confiável.\n\nImpacto: KR de conversão do app e receita. Como teto teórico, se o checkout de 27/11 tivesse convertido ao patamar do baseline (42,5%), as 7.851 entradas teriam gerado cerca de 3,3 mil compras contra as 1.635 realizadas, sem descontar a incerteza de medição do begin_checkout. Mesmo uma fração disso justifica a apuração, porque o efeito escala com o tráfego do próximo pico.\n\nPrioridade: Alta (perda potencial grande em dia de pico, ligada à queda de NPS do mesmo dia, ainda sem causa provada)\n\nAcompanhamento: Compras sobre begin_checkout do app, diário, de 30/11 a 13/12; retorno ao patamar de 40% a 45% indica efeito pontual da campanha. Gatilho: abaixo de 38% por três dias seguidos fora de campanha. Registrar na weekly de 01/12 a resposta do Senna sobre o preço do app em 27/11.",
+          "diagnostico": "O app recebeu a demanda da Black Friday no checkout e não a converteu. Em 27/11 o begin_checkout foi 7.851, 70% acima da média dos outros seis dias (4.615), enquanto as compras foram 1.635, abaixo da média de 1.678, e o CR do dia foi 4,45% contra 5,50% nos demais. O resultado semanal é checkout para compra de 32,9% contra 42,5% no baseline (-9,6pp) e begin_checkout por sessão 25% maior do que na semana anterior. O funil do app ainda não é confiável (purchase igual às compras, sem select_item), mas a divergência entre checkout e compra no dia do pico é grande demais para ser só ruído. Hipótese: preço ou disponibilidade da promoção de 50% mudando entre o assento e o pagamento, com mais tentativas e mais abandono.",
+          "evidencia": "App em 27/11: 36.712 sessões, begin_checkout 7.851, compras 1.635, CR 4,45% (Android 3,78% e iOS 6,24%). Demais seis dias: CR 5,50%, begin_checkout 27.690 e compras 10.070. Semana: sessões 219.913 (-0,5%), compras 11.705 (+1,9%), begin_checkout 35.541 (+24,5%), add_to_cart por sessão de 62,6% para 71,8% e duração média de sessão de 1.153 s para 1.471 s (+27,6%). Rejeição do app 24,5%, 3,6pp acima do site. NPS do dia 39,3. Nas entregas do Senna da semana, SEN-1904 corrigiu no site o preço de 50% sem tag que mudava ao escolher o assento, e não há issue do app registrada no período.",
+          "plano_acao": "Confirmar com o Senna e o time do app se o preço de 50% e a disponibilidade vinham do mesmo BFF e se houve mudança de preço no mapa de assentos ou no pagamento do app em 27/11. Cruzar o begin_checkout de 27/11 por plataforma e versão com erros de pagamento e de reserva (prebooking) do BFF e com cancelamentos de reserva. Se confirmado, priorizar antes do próximo pico o aviso de disponibilidade limitada (SEN-1905) e a exibição do preço final antes do checkout, e fechar a mensuração do funil do app para dar leitura confiável.",
+          "impacto": "KR de conversão do app e receita. Como teto teórico, se o checkout de 27/11 tivesse convertido ao patamar do baseline (42,5%), as 7.851 entradas teriam gerado cerca de 3,3 mil compras contra as 1.635 realizadas, sem descontar a incerteza de medição do begin_checkout. Mesmo uma fração disso justifica a apuração, porque o efeito escala com o tráfego do próximo pico.",
+          "acompanhamento": "Compras sobre begin_checkout do app, diário, de 30/11 a 13/12; retorno ao patamar de 40% a 45% indica efeito pontual da campanha. Gatilho: abaixo de 38% por três dias seguidos fora de campanha. Registrar na weekly de 01/12 a resposta do Senna sobre o preço do app em 27/11.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-184",
+          "canal": "conjunto",
+          "tag": "[Site vs App] Gap de NPS salta de 8,5 para 19,6 pts; gap de CR fica em 1,72pp",
+          "classificacao": "Correlação",
+          "prioridade": "Média",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O app converte menos e agora também satisfaz menos do que o site, e a distância de NPS mais que dobrou em uma semana. CR do app 5,32% contra 7,04% do site (-1,72pp), NPS 60,8 contra 80,4 (-19,6 pontos, contra -8,5 na semana anterior) e nota média 8,64 contra 9,29 (-0,65). O gap de NPS passa dos 10 pontos com volume suficiente nos dois canais (995 respostas no app e 11.147 no site), o que pede hipótese. O app não está migrando público: responde por 30,4% das sessões e 24,9% das compras, estável em três semanas.\n\nEvidência: Share de sessões do app: 30,3% (09/11), 29,9% (16/11) e 30,4% (23/11); share de compras 25,6%, 25,5% e 24,9%. Rejeição 24,5% no app contra 20,9% no site (+3,6pp). CR do app em relação a 2025: 5,32% contra 7,05% (-1,73pp), com a ressalva de que o YoY de 2025 do app teve falha de dados apontada em semanas anteriores. Site: NPS 80,4 (mobile 81,2, desktop 78,2). App: Android 56,8 e iOS 65,8. O funil do app segue sem select_item e com purchase igual às compras, o que impede comparar etapas com o site.\n\nClassificação: Correlação\n\nPlano de ação: Tratar a hipótese de que a queda do NPS do app é de experiência de pico (INS-2026-182 e INS-2026-183) e não de base: se o NPS do app voltar a 68 ou mais na semana de 30/11, o gap volta ao nível estrutural de 8 a 10 pontos. Se não voltar, abrir investigação por versão do app. Garantir os comentários do NPS do app no dashboard na próxima semana e fechar a mensuração do funil do app (SEN-1343, citada nas semanas anteriores) para comparar etapas entre site e app.\n\nImpacto: KR de NPS (meta 60, app a 0,8 ponto) e leitura de migração de canal. O NPS combinado ponderado por respostas fica em 78,8, 0,9 ponto abaixo do que teria com o app em 71,5. O gap de CR de 1,72pp sobre 220 mil sessões do app equivale a cerca de 3,8 mil compras por semana se o app convertesse como o site, valor teórico porque o perfil de uso é diferente.\n\nPrioridade: Média (gap acima de 10 pontos com volume suficiente, já tratado nos insights de app; aqui é a leitura conjunta)\n\nAcompanhamento: Gap de NPS site vs app semanal e share de sessões do app. Gatilho: gap acima de 15 pontos por duas semanas seguidas. Referência de saúde: share do app entre 29% e 32% sem CR do app abaixo de 5,0%.",
+          "diagnostico": "O app converte menos e agora também satisfaz menos do que o site, e a distância de NPS mais que dobrou em uma semana. CR do app 5,32% contra 7,04% do site (-1,72pp), NPS 60,8 contra 80,4 (-19,6 pontos, contra -8,5 na semana anterior) e nota média 8,64 contra 9,29 (-0,65). O gap de NPS passa dos 10 pontos com volume suficiente nos dois canais (995 respostas no app e 11.147 no site), o que pede hipótese. O app não está migrando público: responde por 30,4% das sessões e 24,9% das compras, estável em três semanas.",
+          "evidencia": "Share de sessões do app: 30,3% (09/11), 29,9% (16/11) e 30,4% (23/11); share de compras 25,6%, 25,5% e 24,9%. Rejeição 24,5% no app contra 20,9% no site (+3,6pp). CR do app em relação a 2025: 5,32% contra 7,05% (-1,73pp), com a ressalva de que o YoY de 2025 do app teve falha de dados apontada em semanas anteriores. Site: NPS 80,4 (mobile 81,2, desktop 78,2). App: Android 56,8 e iOS 65,8. O funil do app segue sem select_item e com purchase igual às compras, o que impede comparar etapas com o site.",
+          "plano_acao": "Tratar a hipótese de que a queda do NPS do app é de experiência de pico (INS-2026-182 e INS-2026-183) e não de base: se o NPS do app voltar a 68 ou mais na semana de 30/11, o gap volta ao nível estrutural de 8 a 10 pontos. Se não voltar, abrir investigação por versão do app. Garantir os comentários do NPS do app no dashboard na próxima semana e fechar a mensuração do funil do app (SEN-1343, citada nas semanas anteriores) para comparar etapas entre site e app.",
+          "impacto": "KR de NPS (meta 60, app a 0,8 ponto) e leitura de migração de canal. O NPS combinado ponderado por respostas fica em 78,8, 0,9 ponto abaixo do que teria com o app em 71,5. O gap de CR de 1,72pp sobre 220 mil sessões do app equivale a cerca de 3,8 mil compras por semana se o app convertesse como o site, valor teórico porque o perfil de uso é diferente.",
+          "acompanhamento": "Gap de NPS site vs app semanal e share de sessões do app. Gatilho: gap acima de 15 pontos por duas semanas seguidas. Referência de saúde: share do app entre 29% e 32% sem CR do app abaixo de 5,0%.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-185",
+          "canal": "site",
+          "tag": "Site: NPS 80,4 estável; taxa de serviço segue único motivo de detração",
+          "classificacao": "Tendência",
+          "prioridade": "Baixa",
+          "data": "2026-12-01",
+          "texto": "Diagnóstico: O NPS do site fechou em 80,4 com nota média 9,29 e 11.147 respostas, estável contra 80,0 da semana anterior e muito acima da meta de 60. Mobile 81,2 e desktop 78,2, diferença de 3,0 pontos, sem alerta. O que não muda é o motivo de detração: Taxas abusivas aparece 7 vezes entre os detratores e Taxa cara ou Taxa muito cara 6 vezes entre os neutros, pela décima semana seguida. A Black Friday não derrubou a satisfação de quem compra no site, o que reforça que a perda de patamar do CR está antes da compra e não na experiência pós-compra.\n\nEvidência: Promotores 9.461 (84,9%), neutros 1.183 (10,6%) e detratores 503 (4,5%), contra 84,7%, 10,6% e 4,7% na semana anterior. Desktop 78,2 (3.022 respostas), contra 75,8 (2.393) na semana anterior, +2,5 pontos; mobile 81,2 (8.070). No dia da Black Friday o NPS do site foi 77,5 (2.274 respostas), 3,6 pontos abaixo dos demais dias (81,1). Comentários: parcelamento em 6x sem juros pela oitava semana (3 menções), conectividade a bordo pela quarta (2) e preço da passagem como tema novo (2).\n\nClassificação: Tendência\n\nPlano de ação: Passada a Black Friday, retomar o teste A/B de composição da taxa de serviço no carrinho (INS-2026-155), que ainda não tinha dono e data, ou exibir o total com taxa antes do carrinho no desktop. Levar o parcelamento em 6x sem juros a Revenue e Pagamentos como alavanca de oferta, já que aparece entre os neutros há oito semanas. Conectividade a bordo é tema de operação e segue apenas como informação ao time responsável.\n\nImpacto: KR de NPS (meta 60, atingida com folga) e conversão por percepção de preço final. Os 503 detratores da semana são 4,5% das respostas e o único tema recorrente deles é o preço final, então reduzir a taxa percebida atua no NPS e na busca para carrinho ao mesmo tempo. A meta de 60 do KR não está em risco no site, e o foco do KR está no app.\n\nPrioridade: Baixa (NPS do site acima da meta e estável; tema recorrente e de baixa urgência)\n\nAcompanhamento: NPS do site por dispositivo e menções a taxa, parcelamento e preço nos comentários. Gatilho: NPS do site abaixo de 75 ou desktop abaixo de 72. Registrar na weekly de 01/12 se o teste de taxa ganhou dono e data.",
+          "diagnostico": "O NPS do site fechou em 80,4 com nota média 9,29 e 11.147 respostas, estável contra 80,0 da semana anterior e muito acima da meta de 60. Mobile 81,2 e desktop 78,2, diferença de 3,0 pontos, sem alerta. O que não muda é o motivo de detração: Taxas abusivas aparece 7 vezes entre os detratores e Taxa cara ou Taxa muito cara 6 vezes entre os neutros, pela décima semana seguida. A Black Friday não derrubou a satisfação de quem compra no site, o que reforça que a perda de patamar do CR está antes da compra e não na experiência pós-compra.",
+          "evidencia": "Promotores 9.461 (84,9%), neutros 1.183 (10,6%) e detratores 503 (4,5%), contra 84,7%, 10,6% e 4,7% na semana anterior. Desktop 78,2 (3.022 respostas), contra 75,8 (2.393) na semana anterior, +2,5 pontos; mobile 81,2 (8.070). No dia da Black Friday o NPS do site foi 77,5 (2.274 respostas), 3,6 pontos abaixo dos demais dias (81,1). Comentários: parcelamento em 6x sem juros pela oitava semana (3 menções), conectividade a bordo pela quarta (2) e preço da passagem como tema novo (2).",
+          "plano_acao": "Passada a Black Friday, retomar o teste A/B de composição da taxa de serviço no carrinho (INS-2026-155), que ainda não tinha dono e data, ou exibir o total com taxa antes do carrinho no desktop. Levar o parcelamento em 6x sem juros a Revenue e Pagamentos como alavanca de oferta, já que aparece entre os neutros há oito semanas. Conectividade a bordo é tema de operação e segue apenas como informação ao time responsável.",
+          "impacto": "KR de NPS (meta 60, atingida com folga) e conversão por percepção de preço final. Os 503 detratores da semana são 4,5% das respostas e o único tema recorrente deles é o preço final, então reduzir a taxa percebida atua no NPS e na busca para carrinho ao mesmo tempo. A meta de 60 do KR não está em risco no site, e o foco do KR está no app.",
+          "acompanhamento": "NPS do site por dispositivo e menções a taxa, parcelamento e preço nos comentários. Gatilho: NPS do site abaixo de 75 ou desktop abaixo de 72. Registrar na weekly de 01/12 se o teste de taxa ganhou dono e data.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        }
+      ]
+    },
     {
       "semana": "2026-11-16",
       "label": "16/11 – 22/11/2026",
@@ -4303,6 +4464,229 @@
     }
   ],
   "insights_conversao": [
+    {
+      "semana": "2026-11-23",
+      "label": "23/11 – 29/11/2026",
+      "tipo": "semanal",
+      "gerado_em": "2026-12-01T14:15:06-03:00",
+      "classificacao": "estavel",
+      "metricas": {
+        "cr_atual": {
+          "total": 7.04,
+          "mobile": 6.03,
+          "desktop": 10.85
+        },
+        "cr_baseline": {
+          "total": 7.08,
+          "mobile": 6.26,
+          "desktop": 10.4
+        },
+        "delta_pp": {
+          "total": -0.04,
+          "mobile": -0.23,
+          "desktop": 0.45
+        },
+        "sigma": 0.63,
+        "n_semanas_hist": 8
+      },
+      "hipoteses": [
+        {
+          "hipotese": "O CR estável da semana é sustentado pelo dia de Black Friday; em dias comuns o patamar do site é 6,64%, abaixo do baseline.",
+          "evidencia": "27/11: 9,00% de CR, 86.076 sessões e 7.749 compras; os outros seis dias somam 6,64% (27.633 compras em 416.194 sessões), -0,44pp contra o baseline de 7,08%. Série das oito semanas anteriores de 8,43% (05/10) a 6,48% (16/11), com média 7,48% e desvio de 0,63pp."
+        },
+        {
+          "hipotese": "Canal direto: o aumento de tráfego de pesquisa de preço antes da campanha diluiu o CR do direto, e a demanda adiada só se confirmou no dia da Black Friday.",
+          "evidencia": "Direto: share de sessões de 11,1% (baseline) para 13,3% (+2,2pp), sessões 56.142 para 66.773 (+18,9%) e compras 8.225 para 8.381 (+1,9%); CR de 15,93% (baseline) para 12,55% (-3,38pp). CR diário do direto 12,8%, 11,7%, 10,3%, 12,4%, 15,7% (27/11), 13,4% e 12,7%. Pago estável: CR 7,07% para 7,23% (+0,16pp), share 50,2% para 50,9%."
+        },
+        {
+          "hipotese": "O delta de funil contra o baseline não é causal: o begin_checkout foi normalizado em 05/11 e o baseline ainda carrega 10 dias do regime anterior.",
+          "evidencia": "Checkout para compra 62,5% contra 75,7% no baseline (-13,2pp), mas compras sobre begin_checkout cai semana a semana de 84,8% (26/10) para 68,5%, 55,7%, 54,8% e 53,2% sem queda de compras por sessão. Spike SEN-1378 confirma a mudança do begin_checkout no deploy de 05/11. Busca para carrinho estável em 9,6% (0,0pp)."
+        }
+      ],
+      "monitorar": "CR diário de dias comuns de 30/11 a 13/12, com e sem dia de pico, separado em mobile e desktop. Gatilho: CR de dia comum abaixo de 6,3% por dois dias seguidos.",
+      "dispositivos": {
+        "mobile": {
+          "classificacao": "estavel",
+          "cr_atual": 6.03,
+          "cr_baseline": 6.26,
+          "delta_pp": -0.23,
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 50.9,
+              "cr_total": 7.23,
+              "delta_cr_pp": 0.16
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 16.3,
+              "cr_total": 4.95,
+              "delta_cr_pp": 0.14
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 13.3,
+              "cr_total": 12.55,
+              "delta_cr_pp": -3.38
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 1.5,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "funil": {
+            "step_critico": "search_to_cart: -0,3pp contra o baseline (8,2% contra 8,5%); os deltas de cart_to_checkout (+5,8pp) e checkout_to_purchase (-14,3pp) são efeito da normalização do begin_checkout em 05/11",
+            "checkout_to_purchase": {
+              "atual": 61.2,
+              "baseline": 75.5,
+              "delta_pp": -14.3
+            },
+            "cart_to_checkout": {
+              "atual": 69.4,
+              "baseline": 63.6,
+              "delta_pp": 5.8
+            },
+            "search_to_cart": {
+              "atual": 8.2,
+              "baseline": 8.5,
+              "delta_pp": -0.3
+            }
+          },
+          "hipoteses": [
+            {
+              "hipotese": "O CR mobile semanal fica estável só pelo efeito da Black Friday; em dias comuns o mobile já está abaixo do baseline.",
+              "evidencia": "Mobile em 27/11: 7,40% de CR com 67.401 sessões; nos outros seis dias, 5,75% contra baseline de 6,26% (-0,51pp, 0,8σ). Share mobile de 79,8% das sessões (baseline 80,9%) e rejeição do site em 20,9% contra 19,4% no baseline."
+            }
+          ],
+          "monitorar": "CR mobile diário de dias comuns de 30/11 a 13/12; gatilho de 5,6% por dois dias seguidos e rejeição acima de 22%."
+        },
+        "desktop": {
+          "classificacao": "estavel",
+          "cr_atual": 10.85,
+          "cr_baseline": 10.4,
+          "delta_pp": 0.45,
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 50.9,
+              "cr_total": 7.23,
+              "delta_cr_pp": 0.16
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 16.3,
+              "cr_total": 4.95,
+              "delta_cr_pp": 0.14
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 13.3,
+              "cr_total": 12.55,
+              "delta_cr_pp": -3.38
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 1.5,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "funil": {
+            "step_critico": "search_to_cart: +0,3pp contra o baseline (13,3% contra 13,0%); o delta de checkout_to_purchase (-11,3pp) é efeito da normalização do begin_checkout em 05/11",
+            "checkout_to_purchase": {
+              "atual": 65.3,
+              "baseline": 76.6,
+              "delta_pp": -11.3
+            },
+            "cart_to_checkout": {
+              "atual": 47.7,
+              "baseline": 45.4,
+              "delta_pp": 2.3
+            },
+            "search_to_cart": {
+              "atual": 13.3,
+              "baseline": 13,
+              "delta_pp": 0.3
+            }
+          },
+          "hipoteses": [],
+          "monitorar": "CR desktop diário (10,12% em dias comuns, 13,92% na Black Friday) e NPS desktop (78,2); gatilho de NPS desktop abaixo de 72 ou CR de dia comum abaixo de 9,8%."
+        },
+        "app": {
+          "classificacao": "estavel",
+          "cr_atual": 5.32,
+          "cr_baseline": 5.49,
+          "delta_pp": -0.17,
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 9.2,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 2.3,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 23,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 0,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "plataformas": {
+            "android": {
+              "classificacao": "estavel",
+              "cr_atual": 4.23,
+              "cr_baseline": 4.31,
+              "delta_pp": -0.08
+            },
+            "ios": {
+              "classificacao": "estavel",
+              "cr_atual": 7.92,
+              "cr_baseline": 8.26,
+              "delta_pp": -0.34
+            }
+          },
+          "funil": {
+            "step_critico": "checkout_to_purchase: -9,6pp contra o baseline (32,9% contra 42,5%), concentrado na Black Friday, com funil do app ainda sem leitura confiável (purchase igual às compras, sem select_item)",
+            "checkout_to_purchase": {
+              "atual": 32.9,
+              "baseline": 42.5,
+              "delta_pp": -9.6
+            },
+            "cart_to_checkout": {
+              "atual": 22.5,
+              "baseline": 21,
+              "delta_pp": 1.5
+            },
+            "search_to_cart": {
+              "atual": 38.9,
+              "baseline": 37,
+              "delta_pp": 1.9
+            }
+          },
+          "hipoteses": [
+            {
+              "hipotese": "Black Friday levou demanda ao checkout do app sem converter, possivelmente por preço ou disponibilidade da promoção de 50% mudando entre assento e pagamento.",
+              "evidencia": "27/11: begin_checkout 7.851 (+70% sobre a média de 4.615 dos outros seis dias), compras 1.635 (média de 1.678), CR 4,45% contra 5,50%; compras sobre begin_checkout na semana 32,9% contra 40,2% na anterior; NPS do dia 39,3 (32 detratores em 122 respostas). Evidência indireta, sem corte por versão ou erro de pagamento."
+            }
+          ],
+          "monitorar": "Compras sobre begin_checkout do app e NPS do app por plataforma, diários de 30/11 a 13/12; gatilho de 38% por três dias seguidos fora de campanha e Android abaixo de 55 de NPS."
+        }
+      }
+    },
     {
       "semana": "2026-11-16",
       "label": "16/11 – 22/11/2026",
