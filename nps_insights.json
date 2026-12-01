@@ -1,6 +1,56 @@
 {
-  "gerado_em": "2026-11-24T17:13:42.275Z",
+  "gerado_em": "2026-12-01T17:15:09.278Z",
   "semanas": [
+    {
+      "semana": "2026-11-23",
+      "label": "23/11 – 29/11/2026",
+      "gerado_em": "2026-12-01T14:15:06-03:00",
+      "nps_score": 80.4,
+      "nps_nota_media": 9.29,
+      "nps_respostas": 11147,
+      "promotores": {
+        "count": 9461,
+        "percentual": 84.9,
+        "temas_principais": [
+          "satisfação geral com o serviço (ótimo, muito bom, excelente, top)",
+          "qualidade do atendimento",
+          "praticidade e agilidade da compra"
+        ],
+        "resumo": "Os promotores seguem com elogios curtos: \"Ótimo\" (155), \"Muito bom\" (100), \"Bom\" (86), \"Ótimo atendimento\" (70), \"Otimo\" (67) e \"Excelente\" (62). Os elogios ligados à compra são \"Praticidade\" (31) e \"Satisfação\" (21).",
+        "insight": "O sentimento positivo é estável e genérico, e não reage nem à Black Friday: o NPS do site foi 77,5 no dia 27/11 contra 81,1 nos demais dias. Quem conclui a compra no site sai satisfeito, o que mantém a perda de CR em dia comum antes da conclusão.",
+        "recorrente": true,
+        "semanas_recorrente": 8
+      },
+      "neutros": {
+        "count": 1183,
+        "percentual": 10.6,
+        "temas_principais": [
+          "avaliação positiva sem entusiasmo (bom, legal)",
+          "parcelamento: esperava 6x sem juros",
+          "taxa de serviço alta (mobile)",
+          "preço da passagem alto (tema novo)",
+          "conforto a bordo: carregamento de celular e conectividade"
+        ],
+        "resumo": "Os neutros repetem \"Bom\" (13, 5 e 3) e \"Legal\" (3). As queixas concretas são \"Era para dividir até 6x sem juros\" (3), \"Taxa cara\" (3), \"Taxa muito cara\" (3) e, como tema novo, passagens caras (2). O tema de carregamento de celular e conectividade a bordo aparece pela quarta semana (2).",
+        "insight": "Parcelamento e taxa aparecem há oito semanas entre os neutros e mostram que a percepção de custo total pesa antes do pagamento. Com a Black Friday encerrada, o parcelamento em 6x sem juros segue sendo alavanca de oferta, e a menção ao preço da passagem sugere comparação de preço mais atenta no pico.",
+        "recorrente": true,
+        "semanas_recorrente": 8
+      },
+      "detratores": {
+        "count": 503,
+        "percentual": 4.5,
+        "temas_principais": [
+          "taxa de serviço considerada abusiva"
+        ],
+        "resumo": "Os detratores citam apenas \"Taxas abusivas\" (4 e 3 no mobile). O volume de comentários é baixo e o tema é o mesmo das semanas anteriores. A proporção de detratores caiu de 4,7% para 4,5% e a de promotores subiu de 84,7% para 84,9%.",
+        "insight": "A taxa de serviço é o único motivo de detração há dez semanas, e a Black Friday não alterou o padrão. O feed de comentários cobre só o site: o NPS do app caiu 10,7 pontos (71,5 para 60,8, com 26% de detratores no dia 27/11) sem nenhum comentário disponível para explicar a causa.",
+        "recomendacao_produto": "Com a Black Friday encerrada, dar dono e data no Senna ao teste A/B de composição da taxa de serviço no carrinho (INS-2026-155) ou exibir o total com taxa antes do carrinho no desktop, medindo com compras como numerador, já que funil_purchase segue 17% acima do real. Em paralelo, incluir os comentários textuais do NPS do app no feed do dashboard para que a queda do app possa ser lida na voz do cliente.",
+        "recorrente": true,
+        "semanas_recorrente": 10
+      },
+      "padrao": "recorrente",
+      "tendencia": "estável"
+    },
     {
       "semana": "2026-11-16",
       "label": "16/11 – 22/11/2026",
