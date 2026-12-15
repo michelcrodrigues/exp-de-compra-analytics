@@ -1,6 +1,167 @@
 {
-  "gerado_em": "2026-12-08T17:13:51.031Z",
+  "gerado_em": "2026-12-15T17:13:19.529Z",
   "insights": [
+    {
+      "semana": "2026-12-07",
+      "label": "07/12 – 13/12/2026",
+      "gerado_em": "2026-12-15T17:13:19.529Z",
+      "items": [
+        {
+          "id": "INS-2026-192",
+          "canal": "site",
+          "tag": "Site: direto +32% em sessões e CR cai a 13,1% com salto sem compra desde 10/12",
+          "classificacao": "Hipótese",
+          "prioridade": "Alta",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: O canal direto do site saltou a partir de 10/12 com sessões que não compram. Na semana de 07/12 a 13/12 o direto somou 76.221 sessões (+32,2% sobre a semana anterior) e 9.965 compras (+10,0%), e o CR do canal caiu a 13,07% contra 14,57% no baseline (-1,50pp). O padrão é de degrau e não de tendência: o direto converteu 16% a 17% até 09/12 e passou a 9,6% a 12,4% de 10/12 em diante, o que aponta para tráfego automatizado ou para uma mudança de atribuição que passou a jogar sessões no direto, e não para perda de intenção de compra dos clientes.\n\nEvidência: Sessões diretas por dia: 9.748, 9.424 e 9.949 de 07/12 a 09/12, depois 12.233 (10/12), 14.765 (11/12), 9.728 (12/12) e 10.374 (13/12). CR diário do direto: 17,18%, 17,03% e 16,13%, depois 12,42%, 9,87%, 11,36% e 9,62%. Contra os mesmos dias da semana anterior, 10/12 a 13/12 trouxeram 14.707 sessões diretas a mais (47.100 contra 32.393) e só 236 compras a mais (5.080 contra 4.844), um CR incremental de 1,6%. Share do direto 14,1% contra 11,7% no baseline (+2,4pp). Em 14/12, fora da semana, as buscas do desktop chegaram a 76.079 contra 50.743 em 07/12 (+49,9%) e as do mobile a 151.787 contra 126.570 (+19,9%). Linear Senna: o bloqueio de crawlers de SEO e scrapers no WAF da Cloudflare entrou em Done em 11/12 (SEN-2046), mas 12/12 e 13/12 seguem 33,7% e 38,0% acima dos mesmos dias da semana anterior; a receita sem atribuição no GA saiu de 15% para 38% em 2026 (spike SEN-2041, em validação).\n\nClassificação: Hipótese\n\nPlano de ação: Cruzar no Cloudflare e nos logs do BFF as sessões diretas de 10/12 a 14/12 por user agent, ASN, país e taxa de requisição de busca para confirmar ou descartar automação. Se confirmado, estender a regra do WAF da SEN-2046 a esse padrão e criar filtro de tráfego automatizado no GA4, para que CR e funil deixem de ser diluídos. Se descartado, verificar se houve mudança de UTM, redirecionamento ou cache de borda (SEN-2042, cache de /onibus/* em validação desde 08/12) que passou a derrubar sessões de outros canais no direto. Dono: Senna com Mensuração, retorno em 48 horas.\n\nImpacto: CR do site, rejeição e leitura de funil. Sem as 14.707 sessões excedentes e as 236 compras que vieram com elas, o CR do site seria 6,92% (+0,14pp sobre os 6,78% medidos). A rejeição do site subiu 2,54pp sobre o baseline (23,3% contra 20,8%) e chegou a 25,0% em 11/12. Cada 1pp de CR do site equivale a cerca de 5,4 mil compras por semana, então decisões de produto tomadas sobre um CR diluído por tráfego sem intenção têm risco real.\n\nPrioridade: Alta (contamina CR, funil e rejeição do site e ainda cresce em 14/12)\n\nAcompanhamento: Sessões diretas e CR do direto por dia de 14/12 a 20/12, e buscas por sessão do desktop. Gatilho: direto acima de 11 mil sessões em dia útil com CR abaixo de 12% por dois dias seguidos. Resolvido quando o CR do direto voltar a 15% ou mais e as buscas do desktop voltarem a cerca de 50 mil por dia útil.",
+          "diagnostico": "O canal direto do site saltou a partir de 10/12 com sessões que não compram. Na semana de 07/12 a 13/12 o direto somou 76.221 sessões (+32,2% sobre a semana anterior) e 9.965 compras (+10,0%), e o CR do canal caiu a 13,07% contra 14,57% no baseline (-1,50pp). O padrão é de degrau e não de tendência: o direto converteu 16% a 17% até 09/12 e passou a 9,6% a 12,4% de 10/12 em diante, o que aponta para tráfego automatizado ou para uma mudança de atribuição que passou a jogar sessões no direto, e não para perda de intenção de compra dos clientes.",
+          "evidencia": "Sessões diretas por dia: 9.748, 9.424 e 9.949 de 07/12 a 09/12, depois 12.233 (10/12), 14.765 (11/12), 9.728 (12/12) e 10.374 (13/12). CR diário do direto: 17,18%, 17,03% e 16,13%, depois 12,42%, 9,87%, 11,36% e 9,62%. Contra os mesmos dias da semana anterior, 10/12 a 13/12 trouxeram 14.707 sessões diretas a mais (47.100 contra 32.393) e só 236 compras a mais (5.080 contra 4.844), um CR incremental de 1,6%. Share do direto 14,1% contra 11,7% no baseline (+2,4pp). Em 14/12, fora da semana, as buscas do desktop chegaram a 76.079 contra 50.743 em 07/12 (+49,9%) e as do mobile a 151.787 contra 126.570 (+19,9%). Linear Senna: o bloqueio de crawlers de SEO e scrapers no WAF da Cloudflare entrou em Done em 11/12 (SEN-2046), mas 12/12 e 13/12 seguem 33,7% e 38,0% acima dos mesmos dias da semana anterior; a receita sem atribuição no GA saiu de 15% para 38% em 2026 (spike SEN-2041, em validação).",
+          "plano_acao": "Cruzar no Cloudflare e nos logs do BFF as sessões diretas de 10/12 a 14/12 por user agent, ASN, país e taxa de requisição de busca para confirmar ou descartar automação. Se confirmado, estender a regra do WAF da SEN-2046 a esse padrão e criar filtro de tráfego automatizado no GA4, para que CR e funil deixem de ser diluídos. Se descartado, verificar se houve mudança de UTM, redirecionamento ou cache de borda (SEN-2042, cache de /onibus/* em validação desde 08/12) que passou a derrubar sessões de outros canais no direto. Dono: Senna com Mensuração, retorno em 48 horas.",
+          "impacto": "CR do site, rejeição e leitura de funil. Sem as 14.707 sessões excedentes e as 236 compras que vieram com elas, o CR do site seria 6,92% (+0,14pp sobre os 6,78% medidos). A rejeição do site subiu 2,54pp sobre o baseline (23,3% contra 20,8%) e chegou a 25,0% em 11/12. Cada 1pp de CR do site equivale a cerca de 5,4 mil compras por semana, então decisões de produto tomadas sobre um CR diluído por tráfego sem intenção têm risco real.",
+          "acompanhamento": "Sessões diretas e CR do direto por dia de 14/12 a 20/12, e buscas por sessão do desktop. Gatilho: direto acima de 11 mil sessões em dia útil com CR abaixo de 12% por dois dias seguidos. Resolvido quando o CR do direto voltar a 15% ou mais e as buscas do desktop voltarem a cerca de 50 mil por dia útil.",
+          "titulo_linear": "[Mensuração][Site] Investigar salto de sessões diretas sem compra desde 10/12 (automação ou atribuição)",
+          "tipo_acao": "testar",
+          "testavel": false,
+          "criterio_confirmacao": "Confirmado quando o excedente de 10/12 a 14/12 se concentrar em poucos user agents, ASNs ou IPs com taxa de busca anormal e sem compra, ou quando uma mudança de atribuição datada em 10/12 explicar o degrau. Descartado se o excedente tiver o perfil de sessões humanas comuns, com busca por sessão e duração em linha com a semana anterior.",
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-193",
+          "canal": "site-desktop",
+          "tag": "[Desktop] CR do desktop cai 0,79pp para 9,63% e a queda começa em 10/12",
+          "classificacao": "Tendência",
+          "prioridade": "Alta",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: O CR do desktop caiu 0,79pp, de 10,42% no baseline para 9,63% (caiu_moderado, cerca de 1,5 sigma), com sessões +12,7% e compras +2,5% sobre a semana anterior. A perda está concentrada nos últimos quatro dias: de 07/12 a 09/12 o desktop converteu entre 10,1% e 10,7% e de 10/12 a 13/12 ficou entre 8,2% e 9,7%, com o fim de semana em 9,20% (12/12) e 8,62% (13/12) contra 12,47% e 11,63% no fim de semana anterior. O mobile ficou estável em 5,97%, o que isola o efeito no desktop e o conecta ao salto de tráfego direto do insight INS-2026-192.\n\nEvidência: Desktop: sessões 100.527 para 113.250, compras 10.638 para 10.901, CR 10,58% para 9,63%. Buscas do desktop 299.452 para 322.410 (+7,7%) e add_to_cart 34.824 para 33.590 (-3,5%); busca para carrinho do desktop em 10,4% contra 12,6% no baseline (-2,2pp). Em 11/12 as buscas do desktop subiram 13,4% sobre 10/12 (52.144 para 59.113) e o add_to_cart caiu de 5.642 para 4.792. A duração média do site caiu de 323 para 305 segundos e a rejeição subiu a 23,3%. Linear Senna: nenhuma entrega de checkout do desktop saiu na semana; SEN-2042 (cache de /onibus/* na Cloudflare) segue em validação e SEN-2043 (cache de /_next/image) entrou em revisão em 15/12.\n\nClassificação: Tendência\n\nPlano de ação: Segmentar o desktop por canal e por sessão com e sem add_to_cart de 10/12 a 14/12 para ver se a queda vem do excedente de direto ou do pago e do orgânico do desktop. Calcular o CR do desktop sem o excedente de direto: se voltar a cerca de 10,4%, a causa é de tráfego e a ação é o filtro do INS-2026-192; se não voltar, abrir investigação de checkout desktop com a Senna, incluindo o efeito do cache de borda em /onibus/* (SEN-2042). Dono: Mensuração, com a Senna.\n\nImpacto: CR do desktop e do site. O desktop tem 20,9% das sessões do site e converte a 9,63% contra 5,97% do mobile. Cada 1pp de CR do desktop equivale a cerca de 1.130 compras por semana; a distância de 0,79pp ao baseline representa cerca de 895 compras se for perda real e zero se for tráfego sem intenção.\n\nPrioridade: Alta (queda moderada e ainda em curso no fim da semana, e a causa decide entre filtro de dado e problema de produto)\n\nAcompanhamento: CR do desktop por dia de 14/12 a 20/12 e busca para carrinho do desktop. Gatilho: CR do desktop abaixo de 9,5% por três dias úteis seguidos. Normalização: volta a 10,0% ou mais por cinco dias, com fim de semana acima de 11%.",
+          "diagnostico": "O CR do desktop caiu 0,79pp, de 10,42% no baseline para 9,63% (caiu_moderado, cerca de 1,5 sigma), com sessões +12,7% e compras +2,5% sobre a semana anterior. A perda está concentrada nos últimos quatro dias: de 07/12 a 09/12 o desktop converteu entre 10,1% e 10,7% e de 10/12 a 13/12 ficou entre 8,2% e 9,7%, com o fim de semana em 9,20% (12/12) e 8,62% (13/12) contra 12,47% e 11,63% no fim de semana anterior. O mobile ficou estável em 5,97%, o que isola o efeito no desktop e o conecta ao salto de tráfego direto do insight INS-2026-192.",
+          "evidencia": "Desktop: sessões 100.527 para 113.250, compras 10.638 para 10.901, CR 10,58% para 9,63%. Buscas do desktop 299.452 para 322.410 (+7,7%) e add_to_cart 34.824 para 33.590 (-3,5%); busca para carrinho do desktop em 10,4% contra 12,6% no baseline (-2,2pp). Em 11/12 as buscas do desktop subiram 13,4% sobre 10/12 (52.144 para 59.113) e o add_to_cart caiu de 5.642 para 4.792. A duração média do site caiu de 323 para 305 segundos e a rejeição subiu a 23,3%. Linear Senna: nenhuma entrega de checkout do desktop saiu na semana; SEN-2042 (cache de /onibus/* na Cloudflare) segue em validação e SEN-2043 (cache de /_next/image) entrou em revisão em 15/12.",
+          "plano_acao": "Segmentar o desktop por canal e por sessão com e sem add_to_cart de 10/12 a 14/12 para ver se a queda vem do excedente de direto ou do pago e do orgânico do desktop. Calcular o CR do desktop sem o excedente de direto: se voltar a cerca de 10,4%, a causa é de tráfego e a ação é o filtro do INS-2026-192; se não voltar, abrir investigação de checkout desktop com a Senna, incluindo o efeito do cache de borda em /onibus/* (SEN-2042). Dono: Mensuração, com a Senna.",
+          "impacto": "CR do desktop e do site. O desktop tem 20,9% das sessões do site e converte a 9,63% contra 5,97% do mobile. Cada 1pp de CR do desktop equivale a cerca de 1.130 compras por semana; a distância de 0,79pp ao baseline representa cerca de 895 compras se for perda real e zero se for tráfego sem intenção.",
+          "acompanhamento": "CR do desktop por dia de 14/12 a 20/12 e busca para carrinho do desktop. Gatilho: CR do desktop abaixo de 9,5% por três dias úteis seguidos. Normalização: volta a 10,0% ou mais por cinco dias, com fim de semana acima de 11%.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-194",
+          "canal": "site",
+          "tag": "Site: busca para carrinho fica em 7,5% e o add_to_cart não acompanha sessões +5%",
+          "classificacao": "Tendência",
+          "prioridade": "Média",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: A etapa de busca para carrinho do site não se recuperou: ficou em 7,5% contra 9,1% no baseline (-1,6pp), com o add_to_cart parado em 89.272 (-0,7%) enquanto as sessões subiram 5,0% e as buscas 5,5%. A correção de busca vazia que entrou em 08/12 (SEN-2014, SEN-2016 e SEN-2017) não devolveu o patamar de 9,5% que o relatório da semana passada usava como teste de causa, então busca vazia não é a causa dominante. A recuperação de 07/12 a 09/12 (8,5% a 8,6%) e a nova queda para 6,4% de 11/12 em diante coincidem com o salto de buscas do desktop e do mobile, o que faz do tráfego automatizado a hipótese mais forte.\n\nEvidência: Busca para carrinho do site por dia: 8,5%, 8,6%, 8,5%, 7,6%, 6,4%, 6,4% e 6,3% de 07/12 a 13/12, e 6,3% em 14/12. Semana: buscas 1.134.405 para 1.196.902 (+5,5%), add_to_cart 89.917 para 89.272 (-0,7%), begin_checkout 63.833 para 65.610 (+2,8%) e compras 35.102 para 36.701 (+4,6%). Mobile: busca para carrinho 6,4% contra 7,8% no baseline; desktop 10,4% contra 12,6%. No app a etapa também caiu, 34,4% contra 36,5% (-2,1pp), com buscas -4,5% e add_to_cart -3,4%. Como begin_checkout e compras cresceram com as sessões, não há perda de venda medida: o efeito está no evento de carrinho ou em buscas que não convertem.\n\nClassificação: Tendência\n\nPlano de ação: Cruzar o add_to_cart do GA4 com a criação de pré-reserva nos logs do BFF por dia de 07/12 a 14/12 para separar perda de evento de atrito real. Recalcular a busca para carrinho sem as sessões do excedente de direto (INS-2026-192) e confirmar se volta perto de 8,5%. Se voltar, a queda é de tráfego e não pede ação de busca. Se não voltar, priorizar a revisão do evento add_to_cart no site depois do cache de borda (SEN-2042) e medir no BFF as buscas sem viagem. Dono: Senna com Mensuração.\n\nImpacto: KR de conversão do site. Cada 1pp de busca para carrinho vale cerca de 12 mil carrinhos por semana (1,20 milhão de buscas). Como begin_checkout e compras sobem, hoje é indicador antecedente e de confiabilidade do dado, sem perda de venda medida; se for atrito real, a queda chega às compras com defasagem.\n\nPrioridade: Média (sem perda de venda medida, mas o indicador segue na mínima e a correção de 08/12 não o recuperou)\n\nAcompanhamento: Busca para carrinho diária do site e do app de 14/12 a 20/12. Gatilho: site abaixo de 7,0% por três dias seguidos ou app abaixo de 33% por três dias. Resolvido quando o site voltar a 8,5% ou mais em dia útil.",
+          "diagnostico": "A etapa de busca para carrinho do site não se recuperou: ficou em 7,5% contra 9,1% no baseline (-1,6pp), com o add_to_cart parado em 89.272 (-0,7%) enquanto as sessões subiram 5,0% e as buscas 5,5%. A correção de busca vazia que entrou em 08/12 (SEN-2014, SEN-2016 e SEN-2017) não devolveu o patamar de 9,5% que o relatório da semana passada usava como teste de causa, então busca vazia não é a causa dominante. A recuperação de 07/12 a 09/12 (8,5% a 8,6%) e a nova queda para 6,4% de 11/12 em diante coincidem com o salto de buscas do desktop e do mobile, o que faz do tráfego automatizado a hipótese mais forte.",
+          "evidencia": "Busca para carrinho do site por dia: 8,5%, 8,6%, 8,5%, 7,6%, 6,4%, 6,4% e 6,3% de 07/12 a 13/12, e 6,3% em 14/12. Semana: buscas 1.134.405 para 1.196.902 (+5,5%), add_to_cart 89.917 para 89.272 (-0,7%), begin_checkout 63.833 para 65.610 (+2,8%) e compras 35.102 para 36.701 (+4,6%). Mobile: busca para carrinho 6,4% contra 7,8% no baseline; desktop 10,4% contra 12,6%. No app a etapa também caiu, 34,4% contra 36,5% (-2,1pp), com buscas -4,5% e add_to_cart -3,4%. Como begin_checkout e compras cresceram com as sessões, não há perda de venda medida: o efeito está no evento de carrinho ou em buscas que não convertem.",
+          "plano_acao": "Cruzar o add_to_cart do GA4 com a criação de pré-reserva nos logs do BFF por dia de 07/12 a 14/12 para separar perda de evento de atrito real. Recalcular a busca para carrinho sem as sessões do excedente de direto (INS-2026-192) e confirmar se volta perto de 8,5%. Se voltar, a queda é de tráfego e não pede ação de busca. Se não voltar, priorizar a revisão do evento add_to_cart no site depois do cache de borda (SEN-2042) e medir no BFF as buscas sem viagem. Dono: Senna com Mensuração.",
+          "impacto": "KR de conversão do site. Cada 1pp de busca para carrinho vale cerca de 12 mil carrinhos por semana (1,20 milhão de buscas). Como begin_checkout e compras sobem, hoje é indicador antecedente e de confiabilidade do dado, sem perda de venda medida; se for atrito real, a queda chega às compras com defasagem.",
+          "acompanhamento": "Busca para carrinho diária do site e do app de 14/12 a 20/12. Gatilho: site abaixo de 7,0% por três dias seguidos ou app abaixo de 33% por três dias. Resolvido quando o site voltar a 8,5% ou mais em dia útil.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-195",
+          "canal": "conjunto",
+          "tag": "[Site vs App] Mensuração: funil_purchase 17,4% acima das compras",
+          "classificacao": "Diagnóstico comprovado",
+          "prioridade": "Média",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: Três distorções de mensuração seguem ativas e uma mudança da Senna vai quebrar a série de compras. No site, o funil_purchase soma 43.081 contra 36.701 compras (+17,4%) e a taxa de carrinho para checkout aparece em 73,5% no total e 85,8% no mobile porque o evento de add_to_cart perdeu cobertura. No app, 65,9% das sessões não têm canal atribuído e o GA4 do app não retorna compras por canal, o que impede analisar CR por origem.\n\nEvidência: Site: funil_purchase 43.081 (mobile 29.965, desktop 12.866) contra compras 36.701; begin_checkout 65.610 contra add_to_cart 89.272; select_item 71.520 abaixo de add_to_cart, o que é incoerente com o fluxo. Com compras no numerador, checkout para compra é 55,9% e não os 65,7% medidos. App: select_item zerado, add_to_cart 149.247 contra begin_checkout 29.413; canais atribuídos somam 34,1% das sessões (pago 8,3%, orgânico 2,9%, direto 22,9%). Linear Senna: SEN-2075 a SEN-2079 (guardar o pre_purchase em Postgres, enviar ao GA4 como purchase quando os dois eventos existirem e reenviar falhas por CronJob) estão em andamento ou em revisão desde 14/12; SEN-2032 (envio para os dois GAs) e SEN-2074 (atribuir a sessão aberta por push da Insider no app) estão em validação.\n\nClassificação: Diagnóstico comprovado\n\nPlano de ação: Definir a data de produção de SEN-2075 a SEN-2079 e marcar a série de compras e de funil_purchase com essa data nos dashboards, para que a mudança de cobertura não seja lida como alta ou queda de conversão. Manter as compras do backoffice como numerador oficial de CR até a conciliação fechar. Depois de SEN-2074, medir a queda do direto e a alta de pago e CRM nas sessões do app. Pedir reconciliação semanal de funil_purchase contra transações do backoffice no site. Dono: Mensuração com a Senna.\n\nImpacto: Todos os KRs de conversão. O erro de 17,4% no funil_purchase muda qualquer taxa de checkout para compra (55,9% com compras contra 65,7% medido) e o add_to_cart sem cobertura infla carrinho para checkout em 8,5pp. O CR por canal do app continua impossível, o que limita a análise de mídia do app.\n\nPrioridade: Média (não muda a venda, mas contamina decisões de funil e a mudança de purchase em andamento vai quebrar a série)\n\nAcompanhamento: Razão funil_purchase sobre compras no site (hoje 1,17), sessões do app com canal (hoje 34,1%) e data de produção de SEN-2075 a SEN-2079. Depois do deploy, a razão deve ficar entre 1,00 e 1,05; acima de 1,10 indica falha da correção.",
+          "diagnostico": "Três distorções de mensuração seguem ativas e uma mudança da Senna vai quebrar a série de compras. No site, o funil_purchase soma 43.081 contra 36.701 compras (+17,4%) e a taxa de carrinho para checkout aparece em 73,5% no total e 85,8% no mobile porque o evento de add_to_cart perdeu cobertura. No app, 65,9% das sessões não têm canal atribuído e o GA4 do app não retorna compras por canal, o que impede analisar CR por origem.",
+          "evidencia": "Site: funil_purchase 43.081 (mobile 29.965, desktop 12.866) contra compras 36.701; begin_checkout 65.610 contra add_to_cart 89.272; select_item 71.520 abaixo de add_to_cart, o que é incoerente com o fluxo. Com compras no numerador, checkout para compra é 55,9% e não os 65,7% medidos. App: select_item zerado, add_to_cart 149.247 contra begin_checkout 29.413; canais atribuídos somam 34,1% das sessões (pago 8,3%, orgânico 2,9%, direto 22,9%). Linear Senna: SEN-2075 a SEN-2079 (guardar o pre_purchase em Postgres, enviar ao GA4 como purchase quando os dois eventos existirem e reenviar falhas por CronJob) estão em andamento ou em revisão desde 14/12; SEN-2032 (envio para os dois GAs) e SEN-2074 (atribuir a sessão aberta por push da Insider no app) estão em validação.",
+          "plano_acao": "Definir a data de produção de SEN-2075 a SEN-2079 e marcar a série de compras e de funil_purchase com essa data nos dashboards, para que a mudança de cobertura não seja lida como alta ou queda de conversão. Manter as compras do backoffice como numerador oficial de CR até a conciliação fechar. Depois de SEN-2074, medir a queda do direto e a alta de pago e CRM nas sessões do app. Pedir reconciliação semanal de funil_purchase contra transações do backoffice no site. Dono: Mensuração com a Senna.",
+          "impacto": "Todos os KRs de conversão. O erro de 17,4% no funil_purchase muda qualquer taxa de checkout para compra (55,9% com compras contra 65,7% medido) e o add_to_cart sem cobertura infla carrinho para checkout em 8,5pp. O CR por canal do app continua impossível, o que limita a análise de mídia do app.",
+          "acompanhamento": "Razão funil_purchase sobre compras no site (hoje 1,17), sessões do app com canal (hoje 34,1%) e data de produção de SEN-2075 a SEN-2079. Depois do deploy, a razão deve ficar entre 1,00 e 1,05; acima de 1,10 indica falha da correção.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-196",
+          "canal": "app",
+          "tag": "[App] CR estável em 5,24% e iOS a 7,78%; rejeição de 31,4% em 14/12 vira alerta",
+          "classificacao": "Tendência",
+          "prioridade": "Média",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: O CR do app ficou estável em 5,24% (baseline 5,32%, -0,08pp, sigma 0,64) e 0,85pp abaixo do mesmo período de 2025 (6,09%), com Android em 4,21% e iOS em 7,78%. O iOS recuperou 0,47pp sobre a semana anterior (7,31%), mas o app perdeu volume, com sessões -4,8% e compras -2,3%. O sinal novo está em 14/12, fora da semana: rejeição de 31,4% contra 23,5% a 27,2% nos sete dias anteriores e 9.516 sessões diretas contra 7.914 em 07/12, o mesmo padrão de tráfego direto sem intenção visto no site.\n\nEvidência: App: sessões 239.274 para 227.857 (-4,8%), compras 12.212 para 11.932 (-2,3%), CR 5,10% para 5,24%. Android 4,21% e iOS 7,78% (baseline 7,87%). Funil: busca para carrinho 34,4% contra 36,5% (-2,1pp), carrinho para checkout 19,7% contra 21,4% (-1,7pp) e checkout para compra 40,6% contra 37,9% (+2,7pp). O app representa 29,6% das sessões e 24,5% das compras do total (31,7% e 25,8% na semana anterior). Linear Senna: a tela de pagamento nova do redesign_checkout virar definitiva está em validação (SEN-2010), os e2e de cartão e PIX foram concluídos em 08/12 (SEN-1311, SEN-1312 e SEN-1339) e o de transferência bancária está em validação (SEN-1313).\n\nClassificação: Tendência\n\nPlano de ação: Ler 14/12 e 15/12 do app por plataforma e por canal para ver se o direto extra e a rejeição de 31,4% são de Android ou iOS e se repetem o padrão do site; se sim, tratar junto com o INS-2026-192. Medir o efeito da tela de pagamento nova (SEN-2010) em checkout para compra por plataforma antes de torná-la definitiva. Não analisar CR por canal no app, pois o GA4 do app não retorna compras segmentadas. Dono: Senna com Mensuração.\n\nImpacto: KR de conversão do app, que tem 29,6% das sessões e 24,5% das compras. Cada 1pp de CR do app vale cerca de 2.280 compras por semana. O checkout para compra voltou a subir, mas busca para carrinho e carrinho para checkout caem, o que mantém o CR parado em vez de crescer.\n\nPrioridade: Média (CR estável na semana e o alerta de 14/12 ainda é de um único dia)\n\nAcompanhamento: CR por plataforma e rejeição do app por dia de 14/12 a 20/12. Gatilho: rejeição acima de 28% por dois dias seguidos, iOS abaixo de 7,2% por três dias ou app abaixo de 4,8% por dois dias.",
+          "diagnostico": "O CR do app ficou estável em 5,24% (baseline 5,32%, -0,08pp, sigma 0,64) e 0,85pp abaixo do mesmo período de 2025 (6,09%), com Android em 4,21% e iOS em 7,78%. O iOS recuperou 0,47pp sobre a semana anterior (7,31%), mas o app perdeu volume, com sessões -4,8% e compras -2,3%. O sinal novo está em 14/12, fora da semana: rejeição de 31,4% contra 23,5% a 27,2% nos sete dias anteriores e 9.516 sessões diretas contra 7.914 em 07/12, o mesmo padrão de tráfego direto sem intenção visto no site.",
+          "evidencia": "App: sessões 239.274 para 227.857 (-4,8%), compras 12.212 para 11.932 (-2,3%), CR 5,10% para 5,24%. Android 4,21% e iOS 7,78% (baseline 7,87%). Funil: busca para carrinho 34,4% contra 36,5% (-2,1pp), carrinho para checkout 19,7% contra 21,4% (-1,7pp) e checkout para compra 40,6% contra 37,9% (+2,7pp). O app representa 29,6% das sessões e 24,5% das compras do total (31,7% e 25,8% na semana anterior). Linear Senna: a tela de pagamento nova do redesign_checkout virar definitiva está em validação (SEN-2010), os e2e de cartão e PIX foram concluídos em 08/12 (SEN-1311, SEN-1312 e SEN-1339) e o de transferência bancária está em validação (SEN-1313).",
+          "plano_acao": "Ler 14/12 e 15/12 do app por plataforma e por canal para ver se o direto extra e a rejeição de 31,4% são de Android ou iOS e se repetem o padrão do site; se sim, tratar junto com o INS-2026-192. Medir o efeito da tela de pagamento nova (SEN-2010) em checkout para compra por plataforma antes de torná-la definitiva. Não analisar CR por canal no app, pois o GA4 do app não retorna compras segmentadas. Dono: Senna com Mensuração.",
+          "impacto": "KR de conversão do app, que tem 29,6% das sessões e 24,5% das compras. Cada 1pp de CR do app vale cerca de 2.280 compras por semana. O checkout para compra voltou a subir, mas busca para carrinho e carrinho para checkout caem, o que mantém o CR parado em vez de crescer.",
+          "acompanhamento": "CR por plataforma e rejeição do app por dia de 14/12 a 20/12. Gatilho: rejeição acima de 28% por dois dias seguidos, iOS abaixo de 7,2% por três dias ou app abaixo de 4,8% por dois dias.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-197",
+          "canal": "conjunto",
+          "tag": "[Site vs App] NPS 80,6 e 66,0: gap cai a 14,6 pts, Android na linha da meta",
+          "classificacao": "Correlação",
+          "prioridade": "Média",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: O NPS do site e o do app seguem acima da meta de 60 e o gap entre eles encolheu para 14,6 pontos (17,9 na semana anterior), mas a distribuição interna pede atenção. O site ficou em 80,6 (-0,6) com nota média 9,29 e 11.288 respostas, com o desktop em 76,3 pela terceira queda seguida (78,2, 77,5 e 76,3). O app subiu 2,8 pontos para 66,0, puxado pelo iOS (71,7, +6,9), enquanto o Android recuou a 60,3 (-1,6), na linha da meta.\n\nEvidência: Site: mobile 81,9 (8588 respostas, nota 9,34) e desktop 76,3 (2629 respostas, nota 9,14); detratores 4,5%. App: 66,0, nota 8,87, 1167 respostas e 10,3% de detratores. Android 60,3 (584 respostas) e iOS 71,7 (583 respostas). Distância entre o mobile do site e o Android do app: 21,6 pontos, com volume suficiente nos dois lados. O feed de comentários cobre apenas o site, então não há texto de cliente do app para explicar o gap.\n\nClassificação: Correlação\n\nPlano de ação: Incluir os comentários textuais do NPS do app no feed do dashboard, começando pelo Android, para ler o gap na voz do cliente. Cruzar o NPS do desktop do site com o CR do desktop por dia nas próximas duas semanas, já que as duas séries caem juntas desde a semana de 30/11, ainda que o NPS venha de quem comprou. Manter a taxa de serviço no radar como detração dominante do site (INS-2026-155). Dono: CX e Mensuração.\n\nImpacto: KR de NPS (meta 60). O site tem 20,6 pontos de folga e o app 6,0, mas o Android tem 0,3 ponto de folga. Uma queda de 2 pontos no Android leva o app inteiro para perto da zona de atenção de 40 a 59.\n\nPrioridade: Média (tudo dentro da meta de 60, mas o Android está no limite e o desktop do site cai há três semanas)\n\nAcompanhamento: NPS semanal por plataforma e por dispositivo. Gatilho: Android abaixo de 58 com mais de 400 respostas, desktop do site abaixo de 75 ou gap site e app acima de 18 pontos.",
+          "diagnostico": "O NPS do site e o do app seguem acima da meta de 60 e o gap entre eles encolheu para 14,6 pontos (17,9 na semana anterior), mas a distribuição interna pede atenção. O site ficou em 80,6 (-0,6) com nota média 9,29 e 11.288 respostas, com o desktop em 76,3 pela terceira queda seguida (78,2, 77,5 e 76,3). O app subiu 2,8 pontos para 66,0, puxado pelo iOS (71,7, +6,9), enquanto o Android recuou a 60,3 (-1,6), na linha da meta.",
+          "evidencia": "Site: mobile 81,9 (8588 respostas, nota 9,34) e desktop 76,3 (2629 respostas, nota 9,14); detratores 4,5%. App: 66,0, nota 8,87, 1167 respostas e 10,3% de detratores. Android 60,3 (584 respostas) e iOS 71,7 (583 respostas). Distância entre o mobile do site e o Android do app: 21,6 pontos, com volume suficiente nos dois lados. O feed de comentários cobre apenas o site, então não há texto de cliente do app para explicar o gap.",
+          "plano_acao": "Incluir os comentários textuais do NPS do app no feed do dashboard, começando pelo Android, para ler o gap na voz do cliente. Cruzar o NPS do desktop do site com o CR do desktop por dia nas próximas duas semanas, já que as duas séries caem juntas desde a semana de 30/11, ainda que o NPS venha de quem comprou. Manter a taxa de serviço no radar como detração dominante do site (INS-2026-155). Dono: CX e Mensuração.",
+          "impacto": "KR de NPS (meta 60). O site tem 20,6 pontos de folga e o app 6,0, mas o Android tem 0,3 ponto de folga. Uma queda de 2 pontos no Android leva o app inteiro para perto da zona de atenção de 40 a 59.",
+          "acompanhamento": "NPS semanal por plataforma e por dispositivo. Gatilho: Android abaixo de 58 com mais de 400 respostas, desktop do site abaixo de 75 ou gap site e app acima de 18 pontos.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        },
+        {
+          "id": "INS-2026-198",
+          "canal": "site",
+          "tag": "Site: pago volta a converter 7,03% e o share cai a 46,6% depois da Black Friday",
+          "classificacao": "Explicação",
+          "prioridade": "Baixa",
+          "data": "2026-12-15",
+          "texto": "Diagnóstico: O pago normalizou depois da Black Friday: voltou a 7,03% de CR na semana de 07/12, contra 6,51% na semana anterior e 6,82% no baseline, e o share de sessões caiu de 51,1% para 46,6%. A queda de 4,6% nas sessões pagas (264.296 para 252.111) com compras +2,9% (17.216 para 17.716) confirma que o tráfego extra de baixa conversão da campanha saiu da base. A diluição que explicava o CR abaixo de 7% no relatório anterior deixou de ser o fator principal, e o CR do site fechou em 6,78% porque o direto passou a diluir (INS-2026-192).\n\nEvidência: Pago: 252.111 sessões, 17.716 compras e CR 7,03% (baseline 6,82%, +0,21pp), contra 7,1% a 7,4% entre 19/10 e 09/11. CR diário do pago de 07/12 a 13/12: 6,62%, 6,84%, 6,66%, 7,26%, 7,16%, 7,45% e 7,44%. Orgânico: 83.434 sessões (-1,5%), 3.784 compras, CR 4,54% (baseline 4,63%, -0,09pp) e share 15,4% contra 16,0%. O dia 14/12 tem compras por canal ainda incompletas (pago a 4,94% com 2.145 compras) e não deve ser usado.\n\nClassificação: Explicação\n\nPlano de ação: Manter o pago como canal de referência e acompanhar o CR semanal, sem ação de produto. Usar 7,0% como piso do pago para sinalizar quando o tráfego pago voltar a diluir o CR do site. Ignorar o dia 14/12 até o GA4 completar as compras por canal.\n\nImpacto: CR do site e eficiência de mídia. O pago responde por 46,6% das sessões e 48,3% das compras do site. Cada 0,1pp de CR do pago equivale a cerca de 250 compras por semana.\n\nPrioridade: Baixa (normalização do canal, sem desvio que exija ação de produto)\n\nAcompanhamento: CR semanal do pago e share de sessões. Gatilho: CR do pago abaixo de 6,8% com share acima de 50% por duas semanas seguidas.",
+          "diagnostico": "O pago normalizou depois da Black Friday: voltou a 7,03% de CR na semana de 07/12, contra 6,51% na semana anterior e 6,82% no baseline, e o share de sessões caiu de 51,1% para 46,6%. A queda de 4,6% nas sessões pagas (264.296 para 252.111) com compras +2,9% (17.216 para 17.716) confirma que o tráfego extra de baixa conversão da campanha saiu da base. A diluição que explicava o CR abaixo de 7% no relatório anterior deixou de ser o fator principal, e o CR do site fechou em 6,78% porque o direto passou a diluir (INS-2026-192).",
+          "evidencia": "Pago: 252.111 sessões, 17.716 compras e CR 7,03% (baseline 6,82%, +0,21pp), contra 7,1% a 7,4% entre 19/10 e 09/11. CR diário do pago de 07/12 a 13/12: 6,62%, 6,84%, 6,66%, 7,26%, 7,16%, 7,45% e 7,44%. Orgânico: 83.434 sessões (-1,5%), 3.784 compras, CR 4,54% (baseline 4,63%, -0,09pp) e share 15,4% contra 16,0%. O dia 14/12 tem compras por canal ainda incompletas (pago a 4,94% com 2.145 compras) e não deve ser usado.",
+          "plano_acao": "Manter o pago como canal de referência e acompanhar o CR semanal, sem ação de produto. Usar 7,0% como piso do pago para sinalizar quando o tráfego pago voltar a diluir o CR do site. Ignorar o dia 14/12 até o GA4 completar as compras por canal.",
+          "impacto": "CR do site e eficiência de mídia. O pago responde por 46,6% das sessões e 48,3% das compras do site. Cada 0,1pp de CR do pago equivale a cerca de 250 compras por semana.",
+          "acompanhamento": "CR semanal do pago e share de sessões. Gatilho: CR do pago abaixo de 6,8% com share acima de 50% por duas semanas seguidas.",
+          "titulo_linear": null,
+          "tipo_acao": "monitorar",
+          "testavel": false,
+          "criterio_confirmacao": null,
+          "experimento_template": null,
+          "status": "nunca_testada",
+          "experimento_id": null,
+          "revisao": null
+        }
+      ]
+    },
     {
       "semana": "2026-11-30",
       "label": "30/11 – 06/12/2026",
@@ -4603,6 +4764,238 @@
     }
   ],
   "insights_conversao": [
+    {
+      "semana": "2026-12-07",
+      "label": "07/12 – 13/12/2026",
+      "tipo": "semanal",
+      "gerado_em": "2026-12-15T14:30:00-03:00",
+      "classificacao": "estavel",
+      "metricas": {
+        "cr_atual": {
+          "total": 6.78,
+          "mobile": 5.97,
+          "desktop": 9.63
+        },
+        "cr_baseline": {
+          "total": 6.87,
+          "mobile": 6,
+          "desktop": 10.42
+        },
+        "delta_pp": {
+          "total": -0.09,
+          "mobile": -0.03,
+          "desktop": -0.79
+        },
+        "sigma": 0.53,
+        "n_semanas_hist": 8
+      },
+      "hipoteses": [
+        {
+          "hipotese": "Canal direto: sessões sem intenção de compra entraram no direto desde 10/12 e diluem o CR do site, do desktop e da busca para carrinho.",
+          "evidencia": "Direto: 76.221 sessões (+32,2%), 9.965 compras (+10,0%), CR 13,07% contra 14,57% no baseline (-1,50pp), share 14,1% contra 11,7% (+2,4pp). De 10/12 a 13/12 vieram 14.707 sessões a mais que nos mesmos dias da semana anterior e só 236 compras (CR incremental 1,6%); CR diário do direto de 16% a 17% até 09/12 e 9,6% a 12,4% depois. Sem esse excedente o CR do site seria 6,92%."
+        },
+        {
+          "hipotese": "Canal pago: o fim da diluição da Black Friday devolveu o CR do pago a 7,03% e reduziu o share, o que sustentou o CR total apesar do direto.",
+          "evidencia": "Pago: sessões 264.296 para 252.111 (-4,6%), compras 17.216 para 17.716 (+2,9%), CR 6,51% para 7,03% (+0,21pp sobre o baseline de 6,82%), share 51,1% no baseline para 46,6%. Orgânico estável: CR 4,54% contra 4,63% (-0,09pp), share 15,4%."
+        },
+        {
+          "hipotese": "Funil: a busca para carrinho caiu sem reflexo em begin_checkout e compras, o que indica perda de cobertura do evento add_to_cart ou buscas sem intenção, e não perda de venda.",
+          "evidencia": "Busca para carrinho 7,5% contra 9,1% (-1,6pp), com add_to_cart -0,7% (89.917 para 89.272) frente a buscas +5,5% e sessões +5,0%; begin_checkout +2,8% e compras +4,6%. Carrinho para checkout aparece em 73,5% (+8,5pp) por falta de cobertura do add_to_cart, e funil_purchase está 17,4% acima das compras (43.081 contra 36.701)."
+        }
+      ],
+      "monitorar": "CR diário total, mobile e desktop de 14/12 a 20/12, sessões diretas e CR do direto por dia, e busca para carrinho diária. Gatilhos: CR abaixo de 6,5% por dois dias seguidos, desktop abaixo de 9,5% por três dias úteis, direto acima de 11 mil sessões em dia útil com CR abaixo de 12% e rejeição acima de 25% por dois dias seguidos.",
+      "dispositivos": {
+        "mobile": {
+          "classificacao": "estavel",
+          "cr_atual": 5.97,
+          "cr_baseline": 6,
+          "delta_pp": -0.03,
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 46.6,
+              "cr_total": 7.03,
+              "delta_cr_pp": 0.21
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 15.4,
+              "cr_total": 4.54,
+              "delta_cr_pp": -0.09
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 14.1,
+              "cr_total": 13.07,
+              "delta_cr_pp": -1.5
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 1.4,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "funil": {
+            "step_critico": "cart_to_checkout +11,1pp contra o baseline (85,8% contra 74,7%), efeito da cobertura do add_to_cart; a etapa de origem é search_to_cart, -1,4pp (6,4% contra 7,8%)",
+            "checkout_to_purchase": {
+              "atual": 63.6,
+              "baseline": 62.6,
+              "delta_pp": 1
+            },
+            "cart_to_checkout": {
+              "atual": 85.8,
+              "baseline": 74.7,
+              "delta_pp": 11.1
+            },
+            "search_to_cart": {
+              "atual": 6.4,
+              "baseline": 7.8,
+              "delta_pp": -1.4
+            }
+          },
+          "hipoteses": [
+            {
+              "hipotese": "O CR mobile fica estável porque a perda de carrinho está no evento e não chegou às compras, e o excedente de tráfego automatizado é predominantemente desktop.",
+              "evidencia": "Mobile: add_to_cart 54.301 para 54.903 (+1,1%) com buscas +4,7% (824.133 para 863.256), begin_checkout 45.601 para 47.127 (+3,3%) e compras 24.313 para 25.578 (+5,2%); CR 5,97% contra 6,00% no baseline. Sessões mobile +4,0% (428.628), share 79,2% contra 80,3%."
+            }
+          ],
+          "monitorar": "CR mobile diário de 14/12 a 20/12; gatilho de CR abaixo de 5,6% por dois dias seguidos, mínimo da semana de 5,82%."
+        },
+        "desktop": {
+          "classificacao": "caiu_moderado",
+          "cr_atual": 9.63,
+          "cr_baseline": 10.42,
+          "delta_pp": -0.79,
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 46.6,
+              "cr_total": 7.03,
+              "delta_cr_pp": 0.21
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 15.4,
+              "cr_total": 4.54,
+              "delta_cr_pp": -0.09
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 14.1,
+              "cr_total": 13.07,
+              "delta_cr_pp": -1.5
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 1.4,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "funil": {
+            "step_critico": "cart_to_checkout +5,1pp contra o baseline (54,0% contra 48,9%), efeito da cobertura do add_to_cart; a etapa de origem é search_to_cart, -2,2pp (10,4% contra 12,6%)",
+            "checkout_to_purchase": {
+              "atual": 70.9,
+              "baseline": 68.1,
+              "delta_pp": 2.8
+            },
+            "cart_to_checkout": {
+              "atual": 54,
+              "baseline": 48.9,
+              "delta_pp": 5.1
+            },
+            "search_to_cart": {
+              "atual": 10.4,
+              "baseline": 12.6,
+              "delta_pp": -2.2
+            }
+          },
+          "hipoteses": [
+            {
+              "hipotese": "O CR do desktop cai porque o salto de sessões diretas e de buscas desde 10/12 é de desktop e não converte.",
+              "evidencia": "Desktop: sessões 100.527 para 113.250 (+12,7%) e compras 10.638 para 10.901 (+2,5%); CR diário de 10,1% a 10,7% em 07/12 a 09/12 e de 8,2% a 9,7% em 10/12 a 13/12, com fim de semana a 9,20% e 8,62% contra 12,47% e 11,63% no anterior. Direto +14.707 sessões e +236 compras de 10/12 a 13/12."
+            },
+            {
+              "hipotese": "Buscas do desktop crescem sem carrinho, o que reduz a busca para carrinho do desktop e sugere buscas automatizadas ou repetidas.",
+              "evidencia": "Buscas do desktop 299.452 para 322.410 (+7,7%), add_to_cart 34.824 para 33.590 (-3,5%); em 11/12 as buscas subiram 13,4% sobre 10/12 (52.144 para 59.113) e o add_to_cart caiu de 5.642 para 4.792; em 14/12 as buscas do desktop chegaram a 76.079."
+            }
+          ],
+          "monitorar": "CR desktop e busca para carrinho do desktop por dia de 14/12 a 20/12; gatilho de CR abaixo de 9,5% por três dias úteis."
+        },
+        "app": {
+          "classificacao": "estavel",
+          "cr_atual": 5.24,
+          "cr_baseline": 5.32,
+          "delta_pp": -0.08,
+          "plataformas": {
+            "android": {
+              "classificacao": "estavel",
+              "cr_atual": 4.21,
+              "cr_baseline": 4.26,
+              "delta_pp": -0.05
+            },
+            "ios": {
+              "classificacao": "estavel",
+              "cr_atual": 7.78,
+              "cr_baseline": 7.87,
+              "delta_pp": -0.09
+            }
+          },
+          "canal_contexto": [
+            {
+              "nome": "Pago",
+              "share_sessoes_total": 8.3,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Orgânico",
+              "share_sessoes_total": 2.9,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Direto",
+              "share_sessoes_total": 22.9,
+              "cr_total": null,
+              "delta_cr_pp": null
+            },
+            {
+              "nome": "Social",
+              "share_sessoes_total": 0,
+              "cr_total": null,
+              "delta_cr_pp": null
+            }
+          ],
+          "funil": {
+            "step_critico": "search_to_cart -2,1pp contra o baseline (34,4% contra 36,5%); carrinho para checkout -1,7pp e checkout para compra +2,7pp",
+            "checkout_to_purchase": {
+              "atual": 40.6,
+              "baseline": 37.9,
+              "delta_pp": 2.7
+            },
+            "cart_to_checkout": {
+              "atual": 19.7,
+              "baseline": 21.4,
+              "delta_pp": -1.7
+            },
+            "search_to_cart": {
+              "atual": 34.4,
+              "baseline": 36.5,
+              "delta_pp": -2.1
+            }
+          },
+          "hipoteses": [
+            {
+              "hipotese": "O CR do app fica parado porque o ganho de checkout para compra é anulado pela queda de busca para carrinho e de carrinho para checkout.",
+              "evidencia": "Checkout para compra 40,6% contra 37,9% (+2,7pp), busca para carrinho 34,4% contra 36,5% (-2,1pp), carrinho para checkout 19,7% contra 21,4% (-1,7pp). Sessões 239.274 para 227.857 (-4,8%), compras -2,3%, CR 5,24% contra 5,32% no baseline; iOS 7,78% e Android 4,21%."
+            }
+          ],
+          "monitorar": "CR por plataforma e rejeição por dia de 14/12 a 20/12; rejeição de 31,4% em 14/12 como alerta (gatilho de rejeição acima de 28% por dois dias). CR por canal do app não existe (limitação do GA4 do app)."
+        }
+      }
+    },
     {
       "semana": "2026-11-30",
       "label": "30/11 – 06/12/2026",
