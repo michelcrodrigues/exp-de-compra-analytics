@@ -1,0 +1,60 @@
+name: Coleta GA4 propriedade nova (546037076) → data_v2.json
+
+# Roda em paralelo à coleta da propriedade antiga (fetch_ga4_sheets.yml), sem
+# alterá-la. Horário 30 min depois da antiga para não disputar o push.
+
+on:
+  schedule:
+    # 08:30 BRT (UTC-3) = 11:30 UTC
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      force_reprocess:
+        description: "Recoletar tudo desde 16/12/2026 (apaga history_v2.ndjson)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+concurrency:
+  group: ga4-v2
+  cancel-in-progress: false
+
+jobs:
+  coleta-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4.2.2
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: pip install google-auth google-api-python-client
+
+      - name: Coletar propriedade nova → data/history_v2.ndjson e data_v2.json
+        env:
+          GA4_CREDENTIALS_JSON: ${{ secrets.GA4_CREDENTIALS_JSON }}
+          FORCE_REPROCESS: ${{ github.event.inputs.force_reprocess || 'false' }}
+        run: python scripts/fetch_ga4_v2.py
+
+      - name: Commitar dados
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history_v2.ndjson data_v2.json
+          git diff --cached --quiet && echo "Nada a commitar." && exit 0
+          git commit -m "chore: atualiza dados GA4 v2 [$(date -u '+%Y-%m-%d %H:%M')] UTC"
+          git pull --rebase -Xours origin main
+          git push
