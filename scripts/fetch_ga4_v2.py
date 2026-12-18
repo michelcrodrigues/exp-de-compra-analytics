@@ -125,7 +125,8 @@ def novo_registro(data, plataforma):
         "taxa_rejeicao_pct": 0.0, "duracao_media_seg": 0.0, "pageviews": 0,
         "dispositivo": {}, "canal_sessoes": {}, "canal_compras": {},
         "funil": {e: 0 for e in FUNIL}, "funil_dispositivo": {},
-        "nps": {},
+        "nps": {}, "nps_dispositivo": {},
+        "top_origem": [], "top_destino": [],
     }
     return r
 
@@ -155,11 +156,14 @@ def coletar(service, start, end):
 
     # 2. Por dispositivo
     for row in run_report(service, start, end, ["date", "platform", "deviceCategory"],
-                          ["sessions", "transactions", "totalUsers"]):
+                          ["sessions", "transactions", "totalUsers", "newUsers",
+                           "bounceRate", "averageSessionDuration"]):
         r, d, v = get(row, 2)
         r["dispositivo"][d[0].lower()] = {
             "sessoes": num(v[0]["value"]), "compras": num(v[1]["value"]),
-            "usuarios": num(v[2]["value"]),
+            "usuarios": num(v[2]["value"]), "novos_usuarios": num(v[3]["value"]),
+            "taxa_rejeicao_pct": round(num(v[4]["value"], float) * 100, 2),
+            "duracao_media_seg": round(num(v[5]["value"], float), 2),
         }
 
     # 3. Por canal
@@ -183,23 +187,135 @@ def coletar(service, start, end):
         r["funil_dispositivo"].setdefault(dev, {})
         r["funil_dispositivo"][dev][evento] = n
 
-    # 5. NPS (depende da dimensão personalizada nps_number na propriedade nova)
+    # 5. NPS por nota e dispositivo (dimensão personalizada nps_number)
     try:
         filtro = {"filter": {"fieldName": "eventName",
                              "stringFilter": {"value": "nps_transaction"}}}
         for row in run_report(service, start, end,
-                              ["date", "platform", "customEvent:nps_number"],
+                              ["date", "platform", "customEvent:nps_number", "deviceCategory"],
                               ["eventCount"], dim_filter=filtro):
             r, d, v = get(row, 2)
-            nota = num(d[0], int) if d[0] not in ("(not set)", "") else None
-            if nota is None:
+            if d[0] in ("(not set)", ""):
                 continue
-            r["nps"][str(nota)] = r["nps"].get(str(nota), 0) + num(v[0]["value"])
+            nota, dev, n = str(num(d[0])), d[1].lower(), num(v[0]["value"])
+            r["nps"][nota] = r["nps"].get(nota, 0) + n
+            r["nps_dispositivo"].setdefault(dev, {})
+            r["nps_dispositivo"][dev][nota] = r["nps_dispositivo"][dev].get(nota, 0) + n
     except HttpError as e:
         print(f"  AVISO: NPS sem dados na propriedade nova ({e.resp.status}). "
               "Conferir a dimensão personalizada nps_number.")
 
+    # 6. Top 5 origens e destinos por sessões
+    for campo, dim in (("top_origem", "customEvent:originCity"),
+                       ("top_destino", "customEvent:destinationCity")):
+        try:
+            for row in run_report(service, start, end, ["date", "platform", dim], ["sessions"]):
+                r, d, v = get(row, 2)
+                if d[0] in ("(not set)", ""):
+                    continue
+                r[campo].append([d[0], num(v[0]["value"])])
+        except HttpError as e:
+            print(f"  AVISO: {dim} sem dados ({e.resp.status}).")
+    for r in reg.values():
+        for campo in ("top_origem", "top_destino"):
+            r[campo] = sorted(r[campo], key=lambda x: -x[1])[:5]
+
     return list(reg.values())
+
+
+DISP_APP = {"android": "mobile", "ios": "desktop"}  # convenção do painel antigo
+FUNIL_ANTIGO = ["search", "view_result_search", "select_item", "seat_selection",
+                "add_to_cart", "login_checkout", "begin_checkout", "purchase"]
+
+
+def compat(registros, plataforma):
+    """Converte registros da propriedade nova para as chaves do data.json antigo,
+    para o painel e a base lerem as duas propriedades no mesmo formato.
+    Site = plataforma web. App = android + ios, com android em 'mobile' e ios em
+    'desktop', como no data_app.json antigo."""
+    m = {"sessoes": 0, "usuarios": 0, "novos_usuarios": 0, "pageviews": 0, "compras": 0}
+    soma_rej = soma_dur = 0.0
+    devs = ("mobile", "desktop", "tablet")
+    for k in ("sessoes", "compras", "usuarios", "novos_usuarios"):
+        for dv in devs:
+            m[f"{k}_{dv}"] = 0
+    pond = {dv: [0.0, 0.0] for dv in devs}  # rejeição e duração ponderadas por sessões
+    for c in list(CANAIS.values()) + ["outros_canais"]:
+        m[f"sessoes_{c}"] = 0
+        m[f"compras_{c}"] = 0
+    for e in FUNIL_ANTIGO:
+        m[f"funil_{e}"] = 0
+        for dv in devs:
+            m[f"funil_{e}_{dv}"] = 0
+    nps_total, nps_dev = {}, {"mobile": {}, "desktop": {}}
+    origens, destinos = {}, {}
+
+    for r in registros:
+        for k in ("sessoes", "usuarios", "novos_usuarios", "pageviews", "compras"):
+            m[k] += r[k]
+        soma_rej += r["taxa_rejeicao_pct"] * r["sessoes"]
+        soma_dur += r["duracao_media_seg"] * r["sessoes"]
+        for dv_raw, x in r["dispositivo"].items():
+            dv = DISP_APP.get(r["plataforma"], dv_raw) if plataforma == "app" else dv_raw
+            if dv in devs:
+                m[f"sessoes_{dv}"] += x["sessoes"]
+                m[f"compras_{dv}"] += x["compras"]
+                m[f"usuarios_{dv}"] += x["usuarios"]
+                m[f"novos_usuarios_{dv}"] += x.get("novos_usuarios", 0)
+                pond[dv][0] += x.get("taxa_rejeicao_pct", 0) * x["sessoes"]
+                pond[dv][1] += x.get("duracao_media_seg", 0) * x["sessoes"]
+        for c, n in r["canal_sessoes"].items():
+            m["sessoes_" + ("outros_canais" if c == "outros" else c)] += n
+        for c, n in r["canal_compras"].items():
+            m["compras_" + ("outros_canais" if c == "outros" else c)] += n
+        for e in FUNIL_ANTIGO:
+            m[f"funil_{e}"] += r["funil"].get(e, 0)
+        for dv_raw, ev in r["funil_dispositivo"].items():
+            dv = DISP_APP.get(r["plataforma"], dv_raw) if plataforma == "app" else dv_raw
+            if dv in devs:
+                for e in FUNIL_ANTIGO:
+                    m[f"funil_{e}_{dv}"] += ev.get(e, 0)
+        for nota, n in r["nps"].items():
+            nps_total[nota] = nps_total.get(nota, 0) + n
+        for dv_raw, notas in r.get("nps_dispositivo", {}).items():
+            dv = DISP_APP.get(r["plataforma"], dv_raw) if plataforma == "app" else dv_raw
+            if dv in nps_dev:
+                for nota, n in notas.items():
+                    nps_dev[dv][nota] = nps_dev[dv].get(nota, 0) + n
+        for cidade, n in r.get("top_origem", []):
+            origens[cidade] = origens.get(cidade, 0) + n
+        for cidade, n in r.get("top_destino", []):
+            destinos[cidade] = destinos.get(cidade, 0) + n
+
+    m["taxa_rejeicao_pct"] = round(soma_rej / m["sessoes"], 2) if m["sessoes"] else 0.0
+    m["duracao_media_seg"] = round(soma_dur / m["sessoes"], 2) if m["sessoes"] else 0.0
+    m["taxa_conversao_pct"] = round(100 * m["compras"] / m["sessoes"], 2) if m["sessoes"] else 0.0
+    for dv in devs:
+        s_dv = m[f"sessoes_{dv}"]
+        m[f"taxa_rejeicao_{dv}"] = round(pond[dv][0] / s_dv, 2) if s_dv else 0.0
+        m[f"duracao_media_{dv}"] = round(pond[dv][1] / s_dv, 2) if s_dv else 0.0
+    def nps_campos(notas, suf):
+        resp = sum(notas.values())
+        prom = sum(n for k, n in notas.items() if int(k) >= 9)
+        neut = sum(n for k, n in notas.items() if 7 <= int(k) <= 8)
+        detr = resp - prom - neut
+        soma = sum(int(k) * n for k, n in notas.items())
+        return {
+            f"nps_respostas{suf}": resp, f"nps_promotores{suf}": prom,
+            f"nps_neutros{suf}": neut, f"nps_detratores{suf}": detr,
+            f"nps_score{suf}": round(100 * (prom - detr) / resp, 1) if resp else 0.0,
+            f"nps_nota_media{suf}": round(soma / resp, 2) if resp else 0.0,
+        }
+    m.update(nps_campos(nps_total, ""))
+    m.update(nps_campos(nps_dev["mobile"], "_mobile"))
+    m.update(nps_campos(nps_dev["desktop"], "_desktop"))
+
+    for campo, d in (("top_origem", origens), ("top_destino", destinos)):
+        top = sorted(d.items(), key=lambda x: -x[1])[:5]
+        for i in range(1, 6):
+            m[f"{campo}_{i}"] = top[i - 1][0] if i <= len(top) else ""
+            m[f"{campo}_{i}_sessoes"] = top[i - 1][1] if i <= len(top) else 0
+    return m
 
 
 def ler_historico():
@@ -249,11 +365,18 @@ def main():
     for r in ler_historico():
         final[(r["data"], r["plataforma"])] = r
     daily = [final[k] for k in sorted(final)]
+    por_dia = {}
+    for r in daily:
+        plat = "site" if r["plataforma"] == "web" else ("app" if r["plataforma"] in DISP_APP else None)
+        if plat:
+            por_dia.setdefault((r["data"], plat), []).append(r)
+    compativel = [dict(data=d, plataforma=p, **compat(rs, p)) for (d, p), rs in sorted(por_dia.items())]
     export = {
         "propriedade": GA4_PROPERTY_ID,
         "gerado_em": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "funil_eventos": FUNIL,
         "daily": daily,
+        "compat": compativel,
     }
     with open(EXPORT_FILE, "w", encoding="utf-8") as f:
         json.dump(export, f, ensure_ascii=False, separators=(",", ":"))
