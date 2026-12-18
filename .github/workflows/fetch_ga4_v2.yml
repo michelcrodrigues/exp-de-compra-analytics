@@ -49,11 +49,18 @@ jobs:
           FORCE_REPROCESS: ${{ github.event.inputs.force_reprocess || 'false' }}
         run: python scripts/fetch_ga4_v2.py
 
+      - name: Sessões por etapa do funil nas propriedades antigas → data/funil_sessoes_antigo.json
+        env:
+          GA4_CREDENTIALS_JSON: ${{ secrets.GA4_CREDENTIALS_JSON }}
+          GA4_APP_PROPERTY_ID:  ${{ secrets.GA4_APP_PROPERTY_ID }}
+          FORCE_REPROCESS: ${{ github.event.inputs.force_reprocess || 'false' }}
+        run: python scripts/fetch_funil_sessoes_antigo.py
+
       - name: Commitar dados
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/history_v2.ndjson data_v2.json
+          git add data/history_v2.ndjson data_v2.json data/funil_sessoes_antigo.json
           git diff --cached --quiet && echo "Nada a commitar." && exit 0
           git commit -m "chore: atualiza dados GA4 v2 [$(date -u '+%Y-%m-%d %H:%M')] UTC"
           git pull --rebase -Xours origin main

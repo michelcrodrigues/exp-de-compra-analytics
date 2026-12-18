@@ -52,6 +52,15 @@ FUNIL = [
     "begin_checkout", "add_payment_info", "purchase", "nps_transaction",
 ]
 
+# Funil fechado: etapas obrigatórias, em ordem, na mesma visita (no máximo 30 min
+# entre uma etapa e a seguinte, o tempo de inatividade que encerra uma sessão no GA4).
+# Ficam de fora as etapas opcionais ou condicionais do plano: view_item (só quem abre
+# "mais detalhes"), seat_upgrade (só quando há oferta), login_checkout (a definir no
+# plano) e add_payment_info (no PIX dispara junto com o purchase, sem ordem garantida).
+FUNIL_FECHADO = ["search", "view_result_search", "select_item", "seat_selection",
+                 "add_to_cart", "begin_checkout", "purchase"]
+INTERVALO_MAX_ETAPAS = "1800s"
+
 CANAIS = {
     "organic search": "organico",
     "direct": "direto",
@@ -125,10 +134,66 @@ def novo_registro(data, plataforma):
         "taxa_rejeicao_pct": 0.0, "duracao_media_seg": 0.0, "pageviews": 0,
         "dispositivo": {}, "canal_sessoes": {}, "canal_compras": {},
         "funil": {e: 0 for e in FUNIL}, "funil_dispositivo": {},
+        "funil_sessoes": {e: 0 for e in FUNIL}, "funil_sessoes_dispositivo": {},
+        "funil_fechado": {}, "funil_fechado_dispositivo": {},
         "nps": {}, "nps_dispositivo": {},
         "top_origem": [], "top_destino": [],
     }
     return r
+
+
+def coletar_funil_fechado(start, end, reg):
+    """runFunnelReport (Data API v1alpha), um dia e uma plataforma por chamada.
+    Conta usuários que passaram pelas etapas em ordem no dia, com no máximo 30 min
+    entre etapas. Se a API recusar, segue sem o funil fechado e avisa no log."""
+    try:
+        info = json.loads(os.environ["GA4_CREDENTIALS_JSON"])
+        creds = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
+        alpha = build("analyticsdata", "v1alpha", credentials=creds, cache_discovery=False)
+    except Exception as e:  # noqa: BLE001
+        print(f"  AVISO: funil fechado indisponível ({e})")
+        return
+    plataformas = {"web": ["web"], "android": ["Android"], "ios": ["iOS"]}
+    dias = sorted({k[0] for k in reg})
+    for dia in dias:
+        for plat, valores in plataformas.items():
+            if (dia, plat) not in reg:
+                continue
+            steps = []
+            for i, ev in enumerate(FUNIL_FECHADO):
+                st = {"name": ev, "filterExpression": {"funnelEventFilter": {"eventName": ev}}}
+                if i:
+                    st["isDirectlyFollowedBy"] = False
+                    st["withinDurationFromPriorStep"] = INTERVALO_MAX_ETAPAS
+                steps.append(st)
+            body = {
+                "dateRanges": [{"startDate": dia, "endDate": dia}],
+                "funnel": {"isOpenFunnel": False, "steps": steps},
+                "funnelBreakdown": {"breakdownDimension": {"name": "deviceCategory"}},
+                "dimensionFilter": {"filter": {"fieldName": "platform",
+                                               "inListFilter": {"values": valores}}},
+            }
+            try:
+                resp = alpha.properties().runFunnelReport(
+                    property=f"properties/{GA4_PROPERTY_ID}", body=body).execute()
+            except HttpError as e:
+                print(f"  AVISO: funil fechado {dia} {plat} recusado ({e.resp.status}): {e}")
+                return
+            r = reg[(dia, plat)]
+            tab = resp.get("funnelTable", {})
+            heads = [h["name"] for h in tab.get("metricHeaders", [])]
+            col = heads.index("activeUsers") if "activeUsers" in heads else 0
+            for row in tab.get("rows", []):
+                dims = [x.get("value", "") for x in row.get("dimensionValues", [])]
+                etapa = dims[0].split(". ", 1)[-1] if dims else ""
+                if etapa not in FUNIL_FECHADO:
+                    continue
+                n = num(row["metricValues"][col]["value"])
+                dev = dims[1].lower() if len(dims) > 1 else "reserved_total"
+                if dev == "reserved_total":
+                    r["funil_fechado"][etapa] = n
+                else:
+                    r["funil_fechado_dispositivo"].setdefault(dev, {})[etapa] = n
 
 
 def coletar(service, start, end):
@@ -187,6 +252,20 @@ def coletar(service, start, end):
         r["funil_dispositivo"].setdefault(dev, {})
         r["funil_dispositivo"][dev][evento] = n
 
+    # 4b. Sessões com cada evento do funil (cada sessão conta uma vez por etapa)
+    for row in run_report(service, start, end,
+                          ["date", "platform", "eventName", "deviceCategory"],
+                          ["sessions"], dim_filter=filtro):
+        r, d, v = get(row, 2)
+        evento, dev = d[0], d[1].lower()
+        n = num(v[0]["value"])
+        r["funil_sessoes"][evento] = r["funil_sessoes"].get(evento, 0) + n
+        r["funil_sessoes_dispositivo"].setdefault(dev, {})
+        r["funil_sessoes_dispositivo"][dev][evento] = n
+
+    # 4c. Funil fechado por plataforma e dia
+    coletar_funil_fechado(start, end, reg)
+
     # 5. NPS por nota e dispositivo (dimensão personalizada nps_number)
     try:
         filtro = {"filter": {"fieldName": "eventName",
@@ -224,8 +303,7 @@ def coletar(service, start, end):
 
 
 DISP_APP = {"android": "mobile", "ios": "desktop"}  # convenção do painel antigo
-FUNIL_ANTIGO = ["search", "view_result_search", "select_item", "seat_selection",
-                "add_to_cart", "login_checkout", "begin_checkout", "purchase"]
+FUNIL_ANTIGO = FUNIL  # todas as etapas do plano; o painel escolhe quais mostrar
 
 
 def compat(registros, plataforma):
@@ -244,9 +322,16 @@ def compat(registros, plataforma):
         m[f"sessoes_{c}"] = 0
         m[f"compras_{c}"] = 0
     for e in FUNIL_ANTIGO:
-        m[f"funil_{e}"] = 0
-        for dv in devs:
-            m[f"funil_{e}_{dv}"] = 0
+        for pre in ("funil_", "fs_"):
+            m[f"{pre}{e}"] = 0
+            for dv in devs:
+                m[f"{pre}{e}_{dv}"] = 0
+    tem_fechado = any(r.get("funil_fechado") for r in registros)
+    if tem_fechado:
+        for e in FUNIL_FECHADO:
+            m[f"ff_{e}"] = 0
+            for dv in devs:
+                m[f"ff_{e}_{dv}"] = 0
     nps_total, nps_dev = {}, {"mobile": {}, "desktop": {}}
     origens, destinos = {}, {}
 
@@ -275,6 +360,21 @@ def compat(registros, plataforma):
             if dv in devs:
                 for e in FUNIL_ANTIGO:
                     m[f"funil_{e}_{dv}"] += ev.get(e, 0)
+        for e in FUNIL_ANTIGO:
+            m[f"fs_{e}"] += r.get("funil_sessoes", {}).get(e, 0)
+        for dv_raw, ev in r.get("funil_sessoes_dispositivo", {}).items():
+            dv = DISP_APP.get(r["plataforma"], dv_raw) if plataforma == "app" else dv_raw
+            if dv in devs:
+                for e in FUNIL_ANTIGO:
+                    m[f"fs_{e}_{dv}"] += ev.get(e, 0)
+        if tem_fechado:
+            for e in FUNIL_FECHADO:
+                m[f"ff_{e}"] += r.get("funil_fechado", {}).get(e, 0)
+            for dv_raw, ev in r.get("funil_fechado_dispositivo", {}).items():
+                dv = DISP_APP.get(r["plataforma"], dv_raw) if plataforma == "app" else dv_raw
+                if dv in devs:
+                    for e in FUNIL_FECHADO:
+                        m[f"ff_{e}_{dv}"] += ev.get(e, 0)
         for nota, n in r["nps"].items():
             nps_total[nota] = nps_total.get(nota, 0) + n
         for dv_raw, notas in r.get("nps_dispositivo", {}).items():
