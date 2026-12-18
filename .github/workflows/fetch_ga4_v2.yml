@@ -41,7 +41,7 @@ jobs:
           python-version: "3.11"
 
       - name: Instalar dependências
-        run: pip install google-auth google-api-python-client
+        run: pip install google-auth google-api-python-client requests
 
       - name: Coletar propriedade nova → data/history_v2.ndjson e data_v2.json
         env:

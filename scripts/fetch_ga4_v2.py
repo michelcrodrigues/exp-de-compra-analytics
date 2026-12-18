@@ -149,7 +149,9 @@ def coletar_funil_fechado(start, end, reg):
     try:
         info = json.loads(os.environ["GA4_CREDENTIALS_JSON"])
         creds = service_account.Credentials.from_service_account_info(info, scopes=SCOPES)
-        alpha = build("analyticsdata", "v1alpha", credentials=creds, cache_discovery=False)
+        from google.auth.transport.requests import AuthorizedSession
+        sessao = AuthorizedSession(creds)
+        url = f"https://analyticsdata.googleapis.com/v1alpha/properties/{GA4_PROPERTY_ID}:runFunnelReport"
     except Exception as e:  # noqa: BLE001
         print(f"  AVISO: funil fechado indisponível ({e})")
         return
@@ -173,11 +175,16 @@ def coletar_funil_fechado(start, end, reg):
                 "dimensionFilter": {"filter": {"fieldName": "platform",
                                                "inListFilter": {"values": valores}}},
             }
-            try:
-                resp = alpha.properties().runFunnelReport(
-                    property=f"properties/{GA4_PROPERTY_ID}", body=body).execute()
-            except HttpError as e:
-                print(f"  AVISO: funil fechado {dia} {plat} recusado ({e.resp.status}): {e}")
+            resp = None
+            for tentativa in range(1, MAX_RETRIES + 1):
+                http = sessao.post(url, json=body, timeout=120)
+                if http.status_code == 200:
+                    resp = http.json()
+                    break
+                if http.status_code in (429, 500, 503) and tentativa < MAX_RETRIES:
+                    time.sleep(2 ** tentativa)
+                    continue
+                print(f"  AVISO: funil fechado {dia} {plat} recusado ({http.status_code}): {http.text[:300]}")
                 return
             r = reg[(dia, plat)]
             tab = resp.get("funnelTable", {})
