@@ -1,6 +1,56 @@
 {
-  "gerado_em": "2026-12-15T17:13:21.955Z",
+  "gerado_em": "2026-12-22T17:14:50.272Z",
   "semanas": [
+    {
+      "semana": "2026-12-14",
+      "label": "14/12 – 20/12/2026",
+      "gerado_em": "2026-12-22T14:14:39-03:00",
+      "nps_score": 79.56,
+      "nps_nota_media": 9.26,
+      "nps_respostas": 13492,
+      "promotores": {
+        "count": 11381,
+        "percentual": 84.4,
+        "temas_principais": [
+          "satisfação geral com o serviço (ótimo, muito bom, excelente, top)",
+          "qualidade do atendimento",
+          "praticidade e agilidade da compra"
+        ],
+        "resumo": "Os promotores seguem com elogios curtos no feed: \"Ótimo\" (167), \"Muito bom\" (109 e 24), \"Bom\" (92 e 34), \"Otimo\" (73), \"Excelente\" (70) e \"Ótimo atendimento\" (70), além de \"Top\" (40). Os elogios específicos são \"Excelente atendimento\" (31) e \"Praticidade\" (26). O feed desta semana traz apenas comentários do mobile entre os promotores.",
+        "insight": "O sentimento positivo é estável e genérico e não reage ao crescimento de tráfego sem compra nem à queda de CR do desktop: quem conclui a compra sai satisfeito, com nota média de 9,26 e 84,4% de promotores. Isso reforça que o problema de conversão está antes da compra, mas o NPS do desktop (73,9) caiu pela terceira semana seguida e pede checagem de gatilho da pesquisa, já que as respostas cresceram 19,5% com compras +2,0%.",
+        "recorrente": true,
+        "semanas_recorrente": 11
+      },
+      "neutros": {
+        "count": 1464,
+        "percentual": 10.9,
+        "temas_principais": [
+          "avaliação positiva sem entusiasmo (bom)",
+          "taxa de serviço alta",
+          "preço da passagem alto",
+          "parcelamento: esperava 6x sem juros"
+        ],
+        "resumo": "Os neutros repetem \"Bom\" (20, 5 e 4 no desktop) e trazem queixas concretas de preço: \"Passagem muito cara\" (4), \"Caro\" (3), \"Taxa cara\", \"Taxa muito cara\" e \"Taxas caras\" (3 cada) e \"Era para dividir ate 6x sem juros\" (3). O volume por comentário é baixo e a distribuição é a mesma das semanas anteriores.",
+        "insight": "Taxa e parcelamento aparecem há onze semanas entre os neutros e o preço da passagem chega à quarta semana seguida, agora com o maior volume do feed (4 comentários). A percepção de custo total pesa antes do pagamento e já é padrão estabelecido, não ruído.",
+        "recorrente": true,
+        "semanas_recorrente": 11
+      },
+      "detratores": {
+        "count": 647,
+        "percentual": 4.8,
+        "temas_principais": [
+          "taxa de serviço considerada abusiva",
+          "preço da passagem considerado muito caro (mobile)"
+        ],
+        "resumo": "Os detratores citam \"Taxas abusivas\" (4 e 3) e \"Muito caro\" (3), todos no mobile. A proporção de detratores foi de 4,8% no site contra 10,2% no app, que segue sem comentários no feed.",
+        "insight": "A taxa de serviço é o principal motivo de detração há treze semanas e o preço da passagem aparece pela segunda semana entre detratores, agora no mobile e não só no desktop. O padrão não mudou com o fim da Black Friday e a proporção de detratores subiu de 4,5% para 4,8%, ainda baixa.",
+        "recomendacao_produto": "Aproveitar a entrega de preço com impostos na busca (SEN-2099, com flag Flipt SEN-2115) para rodar um teste A/B com o total por passageiro incluindo a taxa de serviço, tratado no INS-2026-206, e medir CR, ticket médio e menção a taxa nos comentários. Em paralelo, incluir os comentários textuais do NPS do app no feed do dashboard, já que o app tem 10,2% de detratores e nenhuma voz de cliente disponível.",
+        "recorrente": true,
+        "semanas_recorrente": 13
+      },
+      "padrao": "recorrente",
+      "tendencia": "estável"
+    },
     {
       "semana": "2026-12-07",
       "label": "07/12 – 13/12/2026",
