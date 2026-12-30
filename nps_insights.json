@@ -1,6 +1,57 @@
 {
-  "gerado_em": "2026-12-22T17:14:50.272Z",
+  "gerado_em": "2026-12-30T13:41:23.282Z",
   "semanas": [
+    {
+      "semana": "2026-12-21",
+      "label": "21/12 – 27/12/2026",
+      "gerado_em": "2026-12-30T10:58:00-03:00",
+      "nps_score": 78.44,
+      "nps_nota_media": 9.24,
+      "nps_respostas": 8285,
+      "promotores": {
+        "count": 6905,
+        "percentual": 83.3,
+        "temas_principais": [
+          "satisfação geral com o serviço (ótimo, muito bom, excelente, top)",
+          "qualidade do atendimento",
+          "praticidade da compra",
+          "bom (avaliação simples)"
+        ],
+        "resumo": "Os promotores repetem elogios curtos no feed: \"Ótimo\" (165), \"Muito bom\" (105 e 24), \"Bom\" (91 e 32), \"Ótimo atendimento\" (77), \"Excelente\" (73), \"Otimo\" (69) e \"Top\" (41). Os elogios específicos são \"Excelente atendimento\" (32) e \"Praticidade\" (25). O feed da semana traz apenas comentários do mobile entre os promotores.",
+        "insight": "O sentimento positivo segue genérico e estável (83,3% de promotores, nota média 9,24) e não reage à queda de conversão: quem conclui a compra sai satisfeito, o que reforça que a perda está antes da compra. O volume de respostas caiu 38,6%, mais que as compras (-26,3%), e a razão respostas por compra voltou a 30,0% depois de 36,1% na semana anterior, então a semana anterior estava inflada.",
+        "recorrente": true,
+        "semanas_recorrente": 12
+      },
+      "neutros": {
+        "count": 974,
+        "percentual": 11.8,
+        "temas_principais": [
+          "avaliação positiva sem entusiasmo (bom)",
+          "preço da passagem alto",
+          "taxa de serviço alta",
+          "taxas como parte relevante da compra"
+        ],
+        "resumo": "Os neutros repetem \"Bom\" (22 e 5 no mobile, 3 no desktop) e trazem queixas de preço: \"Passagem muito cara\" (4), \"Caro\" (3), \"Taxas caras\" (3) e, no desktop, \"1/3 da compra ser apenas taxas é abusivo e absurdo\" (2). O parcelamento em 6x sem juros, citado nas semanas anteriores, não apareceu no feed desta semana.",
+        "insight": "Preço da passagem aparece pela quinta semana seguida e a taxa de serviço segue como queixa estruturada, agora com a percepção de que a taxa representa um terço da compra. A percepção de custo total pesa antes do pagamento e é padrão estabelecido, não ruído.",
+        "recorrente": true,
+        "semanas_recorrente": 12
+      },
+      "detratores": {
+        "count": 406,
+        "percentual": 4.9,
+        "temas_principais": [
+          "taxa de serviço considerada abusiva",
+          "preço da passagem considerado muito caro (mobile)"
+        ],
+        "resumo": "Os detratores citam \"Taxas abusivas\" (4) e \"Muito caro\" (3), todos no mobile. A proporção de detratores no site foi de 4,9% (4,8% na semana anterior), contra 12,9% no app (10,2% antes), e o feed do app segue sem comentários textuais.",
+        "insight": "A taxa de serviço é o principal motivo de detração há quatorze semanas e o preço da passagem aparece pela terceira semana entre detratores. O dado novo é o app: detratores de 12,9%, NPS de 61,86 (-8,10 pontos) e Android em 58,73, abaixo da meta de 60, sem nenhuma voz de cliente disponível para explicar a queda.",
+        "recomendacao_produto": "Priorizar a entrada dos comentários textuais do NPS do app no feed do dashboard para explicar a queda de 8,1 pontos, e rodar o teste de total por passageiro com taxa na busca (INS-2026-206, ainda sem teste) para medir CR, ticket médio e menção a taxa. Para o app, cruzar a nota do Android com versão e avaliações das lojas desde 19/12.",
+        "recorrente": true,
+        "semanas_recorrente": 14
+      },
+      "padrao": "recorrente",
+      "tendencia": "estável"
+    },
     {
       "semana": "2026-12-14",
       "label": "14/12 – 20/12/2026",
